@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { brand, contact, nav, navLegal, navSecondaire, whatsappLink } from "@/data/site";
+import { brand, contact, nav, navLegal, navSecondaire, whatsappDisplay, whatsappLink } from "@/data/site";
 
 export function Footer() {
   const wa = whatsappLink("Bonjour Moriah Gift, j’aimerais vous parler d’une idée de cadeau.");
@@ -50,9 +50,11 @@ export function Footer() {
         <div>
           <h2 className="mb-4 font-sans text-sm font-medium tracking-wide text-champagne">Nous écrire</h2>
           {wa ? (
-            <a href={wa} className="btn btn-ghost min-h-11" target="_blank" rel="noopener noreferrer">
-              WhatsApp
-            </a>
+            <div className="space-y-2.5">
+              <a href={wa} className="btn btn-ghost min-h-11" target="_blank" rel="noopener noreferrer">
+                WhatsApp · {whatsappDisplay}
+              </a>
+            </div>
           ) : (
             <p className="text-sm text-blanc/60">Le numéro WhatsApp officiel sera affiché ici dès sa confirmation.</p>
           )}

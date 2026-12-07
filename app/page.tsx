@@ -1,34 +1,40 @@
-import { HeroEcrin } from "@/components/home/HeroEcrin";
-import { VuDeLInterieur } from "@/components/home/VuDeLInterieur";
-import { Atelier } from "@/components/home/atelier/Atelier";
+import { HeroMaison } from "@/components/home/HeroMaison";
+import { AtelierSection } from "@/components/home/AtelierSection";
+import { UniversShowcase } from "@/components/home/UniversShowcase";
+import { RealisationsShowcase } from "@/components/home/RealisationsShowcase";
 import { LettreApercu } from "@/components/home/LettreApercu";
-import { RealisationsFilmees } from "@/components/home/RealisationsFilmees";
-import { IdeesCadeaux } from "@/components/home/IdeesCadeaux";
+import { MomentTransition } from "@/components/home/MomentTransition";
+import { IdeesEditorial } from "@/components/home/IdeesEditorial";
 import { Process } from "@/components/home/Process";
-import { Finale } from "@/components/home/Finale";
+import { PourquoiNousChoisir } from "@/components/home/PourquoiNousChoisir";
+import { FinaleMaison } from "@/components/home/FinaleMaison";
 
 /*
- * Accueil — storyboard v5 (alternance nuit / blanc, chaque section a son propre rythme)
- * 1 L'écrin (bordeaux nuit du pied de page) : on plonge dans la boîte
- * 2 Vu de l'intérieur (nuit) : depuis le fond du coffret, le couvercle se lève et un visage sourit
- *   (plan Flow généré, personne fictive) ; la lumière devient le blanc de l'atelier
- * 3 L'atelier (blanc) : gravure en direct du prénom sur un objet 3D
- * 4 Une lettre à ouvrir (nuit) : cachet, rabat, pli, prénom écrit à la plume
- * 5 Filmées en vrai (blanc) : les vraies commandes, vidéos réelles
- * 6 À chacun son cadeau (bordeaux) : idées par destinataire et occasion
- * 7 De l'idée au ruban (blanc)  8 Final : le ruban se renoue (bordeaux)
+ * Accueil — « L'Atelier du Geste » (alternance velours sombre / blanc galerie)
+ * I   HeroMaison (bordeaux nuit) : mains qui nouent le ruban + étiquette interactive → ouverture de l'écrin
+ * II  AtelierSection (blanc) : gravure 3D en direct sur gourde, carnet ou mug
+ * III UniversShowcase (bordeaux) : anneau 3D à 360° présentant 6 duos de 2 coffrets/créations (3 s par duo)
+ * IV  RealisationsShowcase (blanc) : les 2 vraies commandes filmées sans mise en scène
+ * V   LettreApercu (bordeaux nuit) : enveloppe scellée à la cire & lettre numérique qui se déplie
+ *     MomentTransition (blanc) : fenêtre cinéma de la remise et du sourire
+ * VI  IdeesEditorial (bordeaux) : L'Atelier des intentions + pavillon entreprises
+ *     Process (blanc) : de l'idée au ruban (4 étapes + ruban animé)
+ *     PourquoiNousChoisir (blanc) : portrait de la fondatrice, genèse du besoin et 4 piliers de valeur ajoutée
+ * VII FinaleMaison (bordeaux nuit) : le ruban se renoue avant le pied de page
  */
 export default function Home() {
   return (
     <main id="contenu">
-      <HeroEcrin />
-      <VuDeLInterieur />
-      <Atelier />
+      <HeroMaison />
+      <AtelierSection />
+      <UniversShowcase />
+      <RealisationsShowcase />
       <LettreApercu />
-      <RealisationsFilmees />
-      <IdeesCadeaux />
+      <MomentTransition />
+      <IdeesEditorial />
       <Process />
-      <Finale />
+      <PourquoiNousChoisir />
+      <FinaleMaison />
     </main>
   );
 }

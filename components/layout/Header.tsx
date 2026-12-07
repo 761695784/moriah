@@ -17,8 +17,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [solid, setSolid] = useState(false);
   const [hidden, setHidden] = useState(false);
-  // Accueil : la première section est sombre, l’en-tête part en clair (y compris sans JavaScript)
-  const [dark, setDark] = useState(pathname === "/");
+  // Toutes les pages s’ouvrent sur un bandeau sombre (data-header-dark) : l’en-tête part en clair dès le SSR
+  const [dark, setDark] = useState(true);
   const lastY = useRef(0);
   const menuBtn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
@@ -72,7 +72,8 @@ export function Header() {
   const onDark = (dark || pathname.startsWith("/cadeaux-numeriques/demo")) && !open;
   const isSolid = solid;
 
-  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
+  const allNav = [{ href: "/", label: "Accueil" }, ...nav];
 
   return (
     <>
@@ -81,19 +82,19 @@ export function Header() {
           hidden && !open ? "-translate-y-full" : "translate-y-0"
         } ${isSolid && !open ? (onDark ? "bg-bordeaux-nuit/55 backdrop-blur-md" : "bg-blanc/90 shadow-[0_1px_0_rgb(93_64_55/0.08)] backdrop-blur-md") : "bg-transparent"} ${onDark ? "on-dark" : ""}`}
       >
-        <div className="shell flex h-[var(--header-h)] items-center justify-between gap-6">
+        <div className="shell flex h-[var(--header-h)] items-center justify-between gap-3 sm:gap-6">
           <Link href="/" className="relative z-10 shrink-0" aria-label="Moriah Gift, accueil">
-            <Image src={onDark || open ? "/assets/brand/moriah-gift-ivoire-or.webp" : "/assets/brand/moriah-gift-original.webp"} alt="" width={641} height={327} priority className="h-11 w-auto md:h-12" />
+            <Image src={onDark || open ? "/assets/brand/moriah-gift-ivoire-or.webp" : "/assets/brand/moriah-gift-original.webp"} alt="" width={641} height={327} priority className="h-9 w-auto sm:h-11 md:h-12" />
           </Link>
 
           <nav aria-label="Navigation principale" className="hidden lg:block">
-            <ul className="flex items-center gap-7 text-[0.95rem]">
-              {nav.map((item) => (
+            <ul className="flex items-center gap-5 text-[0.92rem] xl:gap-7 xl:text-[0.95rem]">
+              {allNav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`relative py-2 transition-colors ${onDark ? (isActive(item.href) ? "text-white" : "text-white/80 hover:text-white") : isActive(item.href) ? "text-bordeaux" : "text-brun hover:text-bordeaux"} after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100`}
+                    className={`relative whitespace-nowrap py-2 transition-colors ${onDark ? (isActive(item.href) ? "text-white" : "text-white/80 hover:text-white") : isActive(item.href) ? "text-bordeaux" : "text-brun hover:text-bordeaux"} after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 aria-[current=page]:after:scale-x-100`}
                   >
                     {item.label}
                   </Link>
@@ -102,22 +103,39 @@ export function Header() {
             </ul>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <Link href="/creer-mon-cadeau" className="btn btn-primary min-h-11 px-5 text-[0.95rem] max-sm:px-4 max-sm:text-[0.9rem]">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <Link href="/creer-mon-cadeau" className="btn btn-primary min-h-10 whitespace-nowrap px-4 text-[0.875rem] sm:min-h-11 sm:px-5 sm:text-[0.95rem]">
               Créer mon cadeau
             </Link>
             <button
               ref={menuBtn}
               type="button"
-              className={`relative z-10 grid size-11 place-items-center rounded-full lg:hidden ${onDark || open ? "text-white" : "text-bordeaux"}`}
+              className={`relative z-10 grid size-11 shrink-0 place-items-center rounded-full border transition-colors lg:hidden ${
+                onDark || open
+                  ? "border-white/30 bg-white/10 text-white hover:border-[#f3d9b1]/70 hover:bg-white/15"
+                  : "border-bordeaux/25 bg-bordeaux/5 text-bordeaux hover:border-bordeaux/50 hover:bg-bordeaux/10"
+              }`}
               aria-expanded={open}
               aria-controls="menu-mobile"
               aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
               onClick={() => setOpen((v) => !v)}
             >
-              <span className="relative block h-3 w-6">
-                <span className={`absolute left-0 top-0 h-px w-6 bg-current transition-transform duration-300 ${open ? "translate-y-1.5 rotate-45" : ""}`} />
-                <span className={`absolute bottom-0 left-0 h-px w-6 bg-current transition-transform duration-300 ${open ? "-translate-y-1.5 -rotate-45" : ""}`} />
+              <span aria-hidden className="relative flex h-[15px] w-[20px] flex-col justify-between">
+                <span
+                  className={`block h-[2px] w-full rounded-full bg-current transition-transform duration-300 ease-out ${
+                    open ? "translate-y-[6.5px] rotate-45" : ""
+                  }`}
+                />
+                <span
+                  className={`block h-[2px] w-full rounded-full bg-current transition-opacity duration-200 ${
+                    open ? "opacity-0" : "opacity-100"
+                  }`}
+                />
+                <span
+                  className={`block h-[2px] w-full rounded-full bg-current transition-transform duration-300 ease-out ${
+                    open ? "-translate-y-[6.5px] -rotate-45" : ""
+                  }`}
+                />
               </span>
             </button>
           </div>
@@ -136,7 +154,7 @@ export function Header() {
         <div className="shell flex h-full flex-col pb-10 pt-[calc(var(--header-h)+2rem)]">
           <nav aria-label="Menu mobile">
             <ul className="space-y-1">
-              {[{ href: "/", label: "Accueil" }, ...nav].map((item, i) => (
+              {allNav.map((item, i) => (
                 <li key={item.href} style={{ transitionDelay: open ? `${120 + i * 50}ms` : "0ms" }} className={`transition-[opacity,transform] duration-500 ${open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}>
                   <Link href={item.href} className="block py-1.5 font-serif text-[2.1rem] leading-tight text-blanc">
                     {item.label}

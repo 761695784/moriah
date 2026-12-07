@@ -200,11 +200,15 @@ export function LettreApercu() {
   const demo = "/cadeaux-numeriques/demo";
 
   return (
-    <section ref={root} data-header-dark aria-labelledby="titre-numerique" className="on-dark relative overflow-hidden bg-bordeaux-nuit pb-16 pt-14 md:py-24 lg:py-28">
+    <section id="acte-lettre" ref={root} data-header-dark aria-labelledby="titre-numerique" className="on-dark relative overflow-hidden bg-bordeaux-nuit pb-16 pt-16 md:py-28 lg:py-32">
       <div
         aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(60%_55%_at_70%_55%,color-mix(in_oklab,var(--color-bordeaux)_35%,var(--color-bordeaux-nuit))_0%,var(--color-bordeaux-nuit)_70%)] max-lg:bg-[radial-gradient(90%_45%_at_50%_42%,color-mix(in_oklab,var(--color-bordeaux)_38%,var(--color-bordeaux-nuit))_0%,var(--color-bordeaux-nuit)_75%)]"
+        className="absolute inset-0 bg-[radial-gradient(60%_55%_at_70%_55%,color-mix(in_oklab,var(--color-bordeaux)_38%,var(--color-bordeaux-nuit))_0%,var(--color-bordeaux-nuit)_70%)] max-lg:bg-[radial-gradient(90%_45%_at_50%_42%,color-mix(in_oklab,var(--color-bordeaux)_38%,var(--color-bordeaux-nuit))_0%,var(--color-bordeaux-nuit)_75%)]"
       />
+      <div className="shell relative mb-10 border-b border-white/15 pb-4 text-[0.72rem] uppercase tracking-[0.2em] text-[#f3d9b1]/90 flex flex-wrap items-center justify-between gap-2">
+        <span>Acte V · Le cadeau numérique</span>
+        <span className="text-white/60 normal-case tracking-normal text-xs">Touchez le cachet de cire pour ouvrir l’enveloppe</span>
+      </div>
       {/* Ordre téléphone : titre, enveloppe + bouton, puis texte. Ordinateur : texte à gauche, enveloppe à droite. */}
       <div
         className={`shell relative grid grid-cols-[minmax(0,1fr)] items-center gap-x-16 gap-y-6 ${ready ? "[grid-template-areas:'e'_'x']" : "[grid-template-areas:'t'_'e'_'x']"} lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:[grid-template-areas:'t_e'_'x_e']`}

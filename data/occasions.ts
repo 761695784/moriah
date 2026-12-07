@@ -20,7 +20,7 @@ export const occasions: Occasion[] = [
     slug: "mariage",
     nom: "Mariage",
     phrase: "Célébrer deux personnes, et le jour où leurs histoires se rejoignent.",
-    idees: ["Un coffret pour les mariés", "Des attentions personnalisées pour les invités (à étudier)", "Une page souvenir partagée"],
+    idees: ["Un site web personnalisé d’invitation de mariage", "Un coffret pour les mariés", "Des attentions personnalisées pour les invités (à étudier)", "Une page souvenir partagée"],
     univers: ["coffrets-sur-mesure", "souvenirs-et-emotions"],
   },
   {

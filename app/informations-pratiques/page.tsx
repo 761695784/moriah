@@ -1,5 +1,7 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Reveal } from "@/components/ui/Reveal";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -20,18 +22,55 @@ const lignes = [
 export default function Page() {
   return (
     <main id="contenu">
-      <PageHeader title="Informations pratiques" lead="Ce qui est déjà défini, et ce qui le sera avant le lancement officiel. Aucune promesse que Moriah Gift ne peut pas encore tenir." />
-      <section className="bg-blanc pb-24 md:pb-32">
+      <PageHeader
+        crumbs={[{ label: "Informations pratiques" }]}
+        eyebrow="Fonctionnement de l’atelier"
+        badge="Transparence totale"
+        title="Informations"
+        accent="pratiques."
+        lead="Ce qui est déjà défini, et ce qui le sera avant le lancement officiel. Aucune promesse que Moriah Gift ne peut pas encore tenir."
+      />
+
+      <section className="bg-blanc py-16 md:py-24">
         <div className="shell max-w-[60rem]">
-          <dl className="border-t border-brun/15">
-            {lignes.map((l) => (
-              <div key={l.t} className="grid gap-2 border-b border-brun/15 py-6 md:grid-cols-[14rem_8rem_1fr] md:gap-6">
-                <dt className="font-serif text-xl text-bordeaux">{l.t}</dt>
-                <dd className={`text-sm ${l.etat === "Défini" ? "text-brun" : "text-taupe"}`}>{l.etat}</dd>
-                <dd>{l.d}</dd>
-              </div>
-            ))}
-          </dl>
+          <Reveal>
+            <dl className="space-y-3">
+              {lignes.map((l) => {
+                const defini = l.etat === "Défini";
+                return (
+                  <div
+                    key={l.t}
+                    className="grid gap-3 rounded-[16px] border border-bordeaux/14 bg-bordeaux/[0.02] p-6 md:grid-cols-[14rem_9rem_1fr] md:items-center md:gap-6"
+                  >
+                    <dt className="font-serif text-2xl text-bordeaux">{l.t}</dt>
+                    <dd>
+                      <span
+                        className={`inline-flex rounded-full px-3 py-1 text-xs font-medium ${
+                          defini
+                            ? "bg-bordeaux text-white"
+                            : "border border-brun/20 bg-blanc text-taupe"
+                        }`}
+                      >
+                        {l.etat}
+                      </span>
+                    </dd>
+                    <dd className="text-[0.95rem] leading-relaxed text-brun/85">{l.d}</dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-brun/15 pt-8">
+              <Link href="/faq" className="link text-sm">
+                Consulter les questions fréquentes →
+              </Link>
+              <Link href="/creer-mon-cadeau" className="btn btn-primary">
+                Décrire mon cadeau →
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
     </main>

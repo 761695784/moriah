@@ -10,8 +10,12 @@ export const brand = {
   ville: "Dakar, Sénégal",
 };
 
-/** Numéro WhatsApp professionnel au format international sans « + » ni espaces (ex. 2217XXXXXXXX). */
-export const whatsappNumber: string | null = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || null;
+/** Numéro WhatsApp professionnel au format international sans « + » ni espaces (Sénégal : +221 77 309 67 27). */
+export const whatsappNumber: string =
+  process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") || "221773096727";
+
+/** Affichage lisible du numéro WhatsApp officiel. */
+export const whatsappDisplay = "+221 77 309 67 27";
 
 /** Coordonnées à compléter avant publication (aucune n'est confirmée au 01/12/2026). */
 export const contact = {

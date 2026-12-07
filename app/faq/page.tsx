@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
+import { Reveal } from "@/components/ui/Reveal";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -24,29 +25,62 @@ const faq = [
 export default function Page() {
   return (
     <main id="contenu">
-      <PageHeader title="Questions fréquentes" />
-      <section className="bg-blanc pb-24 md:pb-32">
-        <div className="shell max-w-[52rem]">
-          <div className="border-t border-brun/15">
-            {faq.map((f) => (
-              <details key={f.q} className="group border-b border-brun/15">
-                <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-4 font-serif text-xl text-bordeaux [&::-webkit-details-marker]:hidden">
-                  {f.q}
-                  <span aria-hidden className="text-2xl transition-transform duration-300 group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="max-w-[44rem] pb-6">{f.r}</p>
-              </details>
-            ))}
-          </div>
-          <p className="mt-10">
-            Une autre question ?{" "}
-            <Link href="/contact" className="link">
-              Écrivez-nous
-            </Link>
-            .
-          </p>
+      <PageHeader
+        crumbs={[{ label: "Questions fréquentes" }]}
+        eyebrow="Transparence & repères"
+        badge={`${faq.length} réponses claires`}
+        title="Questions"
+        accent="fréquentes."
+        lead="Tout ce qui est déjà défini sur la façon dont Moriah Gift compose vos cadeaux — et ce qui se confirme avec vous à chaque demande."
+      />
+
+      <section className="bg-blanc py-16 md:py-24">
+        <div className="shell max-w-[54rem]">
+          <Reveal>
+            <div className="space-y-3">
+              {faq.map((f, idx) => (
+                <details
+                  key={f.q}
+                  className="group rounded-[16px] border border-bordeaux/14 bg-bordeaux/[0.02] px-5 transition-colors hover:border-bordeaux/30 open:border-bordeaux/35 open:bg-blanc open:shadow-[0_14px_38px_-26px_rgba(59,11,19,0.28)] sm:px-7"
+                >
+                  <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 font-serif text-xl text-bordeaux [&::-webkit-details-marker]:hidden sm:text-2xl">
+                    <span className="flex items-baseline gap-3">
+                      <span className="font-serif text-sm italic text-taupe">0{idx + 1}</span>
+                      <span>{f.q}</span>
+                    </span>
+                    <span
+                      aria-hidden
+                      className="grid size-8 shrink-0 place-items-center rounded-full border border-bordeaux/20 text-lg leading-none text-bordeaux transition-transform duration-300 group-open:rotate-45 group-open:bg-bordeaux group-open:text-white"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="max-w-[44rem] pb-6 pl-0 text-[0.96rem] leading-relaxed text-brun/85 sm:pl-8">
+                    {f.r}
+                  </p>
+                </details>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="mt-12 flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-bordeaux/15 bg-bordeaux/[0.03] p-6 sm:p-8">
+              <div>
+                <p className="font-serif text-2xl text-bordeaux">Une autre question ?</p>
+                <p className="mt-1 text-sm text-brun/80">
+                  Écrivez-nous directement ou commencez à décrire votre idée sans engagement.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link href="/contact" className="btn btn-primary">
+                  Nous écrire →
+                </Link>
+                <Link href="/creer-mon-cadeau" className="btn btn-ghost">
+                  Créer mon cadeau
+                </Link>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
     </main>
