@@ -5,7 +5,7 @@
   "description": "Moriah Gift — expérience web immersive (Majeli Connect), base Majeli Immersive Starter.",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
@@ -21,6 +21,7 @@
     "three": "^0.181.2"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
