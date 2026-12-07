@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Moriah Gift — jetons de design
+   Origine des couleurs : voir docs/direction-artistique.md
+   - Fonds de page : blanc et bordeaux uniquement (décision Majeli Connect du 01/12/2026,
+     l'ivoire #F8F5EF est abandonné ; les photos ne sont pas retouchées)
+   - bordeaux, champagne, taupe, brun : cahier des charges + planche de marque
+   - encre : relevé sur le logo officiel (#502212)
+   - bordeaux-nuit : variante sombre dérivée du bordeaux (pied de page, cadeaux numériques)
+------------------------------------------------------------------- */
+@theme {
+  --color-blanc: #ffffff;
+  --color-bordeaux: #801624;
+  --color-bordeaux-nuit: #3b0b13;
+  --color-champagne: #d4af7c;
+  --color-taupe: #a98768;
+  --color-brun: #5d4037;
+  --color-encre: #502212;
+
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-bodoni), "Didot", Georgia, serif;
+  --font-script: var(--font-pinyon), "Snell Roundhand", cursive;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ruban: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  --gutter: clamp(20px, 5vw, 80px);
+  --header-h: 72px;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-blanc);
+    color: var(--color-brun);
+    scroll-behavior: auto;
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  html.is-locked {
+    overflow: hidden;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    color: var(--color-bordeaux);
+    font-weight: 500;
+    line-height: 1.04;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+  a,
+  button,
+  [role="button"],
+  label {
+    touch-action: manipulation;
+  }
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-bordeaux);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-champagne);
+  }
+  ::selection {
+    background: var(--color-bordeaux);
+    color: var(--color-blanc);
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .measure {
+    max-width: 34rem;
+  }
+  /* Échelle typographique (quarte juste, 1.333) */
+  .t-hero {
+    font-size: clamp(2.75rem, 6.2vw, 5.75rem);
+    line-height: 0.96;
+    font-variation-settings: "opsz" 96;
+  }
+  .t-1 {
+    font-size: clamp(2.3rem, 5.4vw, 4.75rem);
+    font-variation-settings: "opsz" 72;
+  }
+  .t-2 {
+    font-size: clamp(1.75rem, 3.4vw, 3rem);
+    font-variation-settings: "opsz" 48;
+  }
+  .t-3 {
+    font-size: clamp(1.3rem, 2vw, 1.75rem);
+    line-height: 1.15;
+    font-variation-settings: "opsz" 24;
+  }
+  .lead {
+    font-size: clamp(1.1rem, 1.5vw, 1.3rem);
+    line-height: 1.55;
+  }
+  .small {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .script {
+    font-family: var(--font-script);
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+
+  /* Liens d'action : texte souligné d'un filet qui se tend au survol */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 52px;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 0.01em;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.2s var(--ease-expo);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    background: var(--color-bordeaux);
+    color: var(--color-blanc);
+  }
+  .btn-primary:hover {
+    background: #6a101d;
+  }
+  .btn-ghost {
+    box-shadow: inset 0 0 0 1px currentColor;
+    color: var(--color-bordeaux);
+  }
+  .btn-ghost:hover {
+    background: rgb(128 22 36 / 0.06);
+  }
+  .on-dark .btn-primary {
+    background: var(--color-blanc);
+    color: var(--color-bordeaux);
+  }
+  .on-dark .btn-primary:hover {
+    background: #fff;
+  }
+  .on-dark .btn-ghost {
+    color: var(--color-blanc);
+  }
+  .on-dark .btn-ghost:hover {
+    background: rgb(248 245 239 / 0.08);
+  }
+  .link {
+    color: var(--color-bordeaux);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    text-decoration-color: rgb(128 22 36 / 0.35);
+    transition: text-decoration-color 0.2s ease;
+  }
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Mention discrète sur les visuels générés */
+  .note-inspiration {
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+    color: var(--color-taupe);
+  }
+
+  /* Étiquette cadeau (élément signature) */
+  .tag {
+    --tag-notch: 22px;
+    position: relative;
+    background: #fbf7f0;
+    color: var(--color-encre);
+    clip-path: polygon(var(--tag-notch) 0, 100% 0, 100% 100%, var(--tag-notch) 100%, 0 50%);
+    filter: drop-shadow(0 10px 18px rgb(80 34 18 / 0.18));
+  }
+  .tag-hole {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin-top: -4.5px;
+    border-radius: 50%;
+    background: var(--tag-hole, #ffffff);
+    box-shadow: inset 0 1px 2px rgb(80 34 18 / 0.35);
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    background: var(--color-bordeaux);
+    color: var(--color-blanc);
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Sections bordeaux : textes clairs. .on-light protège le papier (lettre, étiquette). */
+.on-dark {
+  color: rgb(255 255 255 / 0.86);
+}
+.on-dark :is(h1, h2, h3):not(.on-light *) {
+  color: #fff;
+}
+.on-dark [class*="text-bordeaux"]:not(.on-light *),
+.on-dark [class*="text-encre"]:not(.on-light *) {
+  color: #fff;
+}
+.on-dark :is([class*="text-taupe"], .note-inspiration):not(.on-light *) {
+  color: var(--color-champagne);
+}
+.on-dark [class*="text-brun"]:not(.on-light *) {
+  color: rgb(255 255 255 / 0.86);
+}
+.on-dark [class*="border-brun"]:not(.on-light *) {
+  border-color: rgb(255 255 255 / 0.18);
+}
+.on-dark .link:not(.on-light *) {
+  color: #fff;
+  text-decoration-color: rgb(255 255 255 / 0.45);
+}
+.on-light {
+  color: var(--color-brun);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

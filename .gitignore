@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+.DS_Store
+# Ressources originales du client et base interne : ne jamais les versionner ni les publier
+client-assets/
+Moriah-Gift/
+majeli-immersive-knowledge-base/
+qa-shots/
