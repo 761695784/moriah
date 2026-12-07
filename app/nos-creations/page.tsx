@@ -2,7 +2,9 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
+import { BrandMotif, BrandWatermark } from "@/components/ui/BrandWatermark";
 import { InspirationImage } from "@/components/ui/InspirationImage";
+import { CreationsHeroStage } from "@/components/creations/CreationsHeroStage";
 import { univers, statutLabel } from "@/data/univers";
 import { pageMetadata } from "@/lib/seo/metadata";
 
@@ -18,25 +20,38 @@ export default function Page() {
       <PageHeader
         crumbs={[{ label: "Nos créations" }]}
         eyebrow="Sept univers d’attentions"
-        badge="Sur commande · Dakar"
+        badge="Sur commande · Liberté 6 Conashap"
         title="Nos créations,"
         accent="pensées pour une seule personne."
-        lead="Moriah Gift ne vend pas un catalogue figé : chaque univers est un point de départ. Les images sont des inspirations ; ce qui est disponible se confirme avec vous, au moment de la demande."
+        lead="Moriah Gift ne vend pas un catalogue figé : chaque univers est un point de départ pour imaginer une attention qui ressemble vraiment à celle ou celui qui l’ouvrira."
         personalize
+        aside={<CreationsHeroStage />}
       >
-        <nav aria-label="Accès rapide aux univers" className="mt-7 flex flex-wrap gap-2">
+        <div className="mt-7 flex flex-wrap gap-3">
+          <Link
+            href="/creer-mon-cadeau"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#f3d9b1] px-6 text-sm font-medium text-[#3b0b13] transition-colors hover:bg-white"
+          >
+            Créer mon cadeau <span aria-hidden>→</span>
+          </Link>
+          <Link href="/idees-cadeaux" className="btn btn-ghost">
+            Explorer les 32 idées
+          </Link>
+        </div>
+
+        <nav aria-label="Accès rapide aux univers" className="mt-6 flex flex-wrap gap-2">
           {univers.map((u) => (
             <a
               key={u.slug}
               href={`#${u.slug}`}
-              className="inline-flex min-h-9 items-center rounded-full border border-white/20 bg-white/6 px-3.5 text-xs text-white/88 backdrop-blur-sm transition-colors hover:border-[#f3d9b1] hover:bg-[#f3d9b1] hover:text-[#3b0b13]"
+              className="inline-flex min-h-8 items-center rounded-full border border-white/18 bg-white/6 px-3 text-xs text-white/88 backdrop-blur-sm transition-colors hover:border-[#f3d9b1] hover:bg-[#f3d9b1] hover:text-[#3b0b13]"
             >
               {u.nom}
             </a>
           ))}
           <a
             href="#univers-numerique"
-            className="inline-flex min-h-9 items-center rounded-full border border-[#f3d9b1]/45 bg-[#f3d9b1]/12 px-3.5 text-xs text-[#f3d9b1] transition-colors hover:bg-[#f3d9b1] hover:text-[#3b0b13]"
+            className="inline-flex min-h-8 items-center rounded-full border border-[#f3d9b1]/45 bg-[#f3d9b1]/12 px-3 text-xs text-[#f3d9b1] transition-colors hover:bg-[#f3d9b1] hover:text-[#3b0b13]"
           >
             Cadeaux numériques
           </a>
@@ -50,42 +65,39 @@ export default function Page() {
             key={u.slug}
             id={u.slug}
             data-header-dark={dark ? "" : undefined}
-            className={`scroll-mt-20 py-20 md:py-28 ${
-              dark
-                ? "on-dark relative overflow-hidden bg-bordeaux"
-                : "bg-blanc"
+            className={`relative scroll-mt-20 overflow-hidden py-20 md:py-28 ${
+              dark ? "on-dark bg-bordeaux" : "bg-blanc"
             }`}
           >
-            {dark && (
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_75%_at_80%_15%,#9b1d33_0%,#801624_48%,#4b0b16_100%)]"
-              />
+            {dark ? (
+              <>
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_75%_at_80%_15%,#9b1d33_0%,#801624_48%,#4b0b16_100%)]"
+                />
+                <BrandMotif tone="dark" />
+              </>
+            ) : (
+              <BrandWatermark tone="light" position={i % 4 === 0 ? "right" : "left"} />
             )}
+
             <div className="shell relative">
               <Reveal>
                 <article className="grid items-center gap-10 md:grid-cols-12 md:gap-14">
                   {/* Diptyque visuel asymétrique */}
                   <div className={`md:col-span-6 ${i % 2 ? "md:order-2" : ""}`}>
                     <div className="grid grid-cols-[1.22fr_1fr] items-start gap-4">
-                      <div className="overflow-hidden rounded-[14px] shadow-[0_24px_55px_-24px_rgba(24,4,9,0.45)]">
+                      <div className="overflow-hidden rounded-[16px] shadow-[0_24px_55px_-24px_rgba(24,4,9,0.45)]">
                         <InspirationImage src={u.images[0].src} alt={u.images[0].alt} caption={null} />
                       </div>
                       {u.images[1] ? (
-                        <div className="mt-10 overflow-hidden rounded-[14px] shadow-[0_24px_55px_-24px_rgba(24,4,9,0.45)] sm:mt-16">
+                        <div className="mt-10 overflow-hidden rounded-[16px] shadow-[0_24px_55px_-24px_rgba(24,4,9,0.45)] sm:mt-16">
                           <InspirationImage src={u.images[1].src} alt={u.images[1].alt} caption={null} />
                         </div>
                       ) : (
                         <span />
                       )}
                     </div>
-                    <p
-                      className={`mt-3 text-[0.72rem] uppercase tracking-[0.14em] ${
-                        dark ? "text-[#f3d9b1]/65" : "text-taupe"
-                      }`}
-                    >
-                      Visuels d’inspiration
-                    </p>
                   </div>
 
                   {/* Contenu éditorial */}
@@ -190,6 +202,7 @@ export default function Page() {
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(85%_75%_at_15%_15%,#6b1222_0%,#3b0b13_55%,#21050a_100%)]"
         />
+        <BrandMotif tone="dark" />
         <div className="shell relative">
           <Reveal>
             <div className="grid items-center gap-10 rounded-[22px] border border-[#f3d9b1]/25 bg-white/[0.03] p-6 backdrop-blur-sm sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
@@ -197,24 +210,24 @@ export default function Page() {
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="font-serif text-sm italic text-[#f3d9b1]">Univers 07 / 07</span>
                   <span className="rounded-full border border-[#f3d9b1]/45 bg-[#f3d9b1]/12 px-3 py-1 text-[0.72rem] text-[#f3d9b1]">
-                    Démonstration à vivre · Offre en préparation
+                    Démonstration interactive · Sur mesure
                   </span>
                 </div>
                 <h2 className="mt-4 font-serif text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.04] text-white">
                   Cadeaux <em className="italic text-[#f3d9b1]">numériques.</em>
                 </h2>
                 <p className="mt-4 max-w-[34rem] text-white/82">
-                  Lettres scellées à la cire, sites web personnalisés d’invitation de mariage, pages d’anniversaire ou souvenirs à ouvrir depuis un lien ou un QR code glissé dans un coffret physique. Une démonstration interactive vous attend déjà.
+                  Lettres scellées à la cire, sites web personnalisés d’invitation de mariage, pages d’anniversaire ou souvenirs à ouvrir depuis un lien ou un QR code glissé dans un coffret physique.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Link
-                    href="/cadeaux-numeriques/demo"
+                    href="/cadeaux-numeriques"
                     className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#f3d9b1] px-6 text-sm font-medium text-[#3b0b13] transition-colors hover:bg-white"
                   >
-                    Essayer la lettre à ouvrir <span aria-hidden>→</span>
+                    Découvrir les cadeaux numériques <span aria-hidden>→</span>
                   </Link>
-                  <Link href="/cadeaux-numeriques" className="btn btn-ghost">
-                    Découvrir les 5 formes
+                  <Link href="/cadeaux-numeriques/demo" className="btn btn-ghost">
+                    Essayer la lettre à ouvrir
                   </Link>
                 </div>
               </div>
@@ -225,14 +238,11 @@ export default function Page() {
                     src="/assets/vie/cadeau-numerique-s.webp"
                     srcSet="/assets/vie/cadeau-numerique-s.webp 800w, /assets/vie/cadeau-numerique.webp 1672w"
                     sizes="(max-width: 1023px) 92vw, 38vw"
-                    alt="Une enveloppe scellée posée à côté d’un téléphone"
+                    alt="Enveloppe scellée et expérience numérique Moriah Gift"
                     loading="lazy"
                     className="aspect-[16/11] w-full object-cover"
                   />
                 </div>
-                <figcaption className="mt-2.5 text-right text-[0.7rem] uppercase tracking-[0.14em] text-[#f3d9b1]/60">
-                  Visuel d’inspiration
-                </figcaption>
               </figure>
             </div>
           </Reveal>

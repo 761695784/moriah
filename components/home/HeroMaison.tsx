@@ -349,7 +349,7 @@ export function HeroMaison() {
             </span>
             <span>Faites défiler pour dénouer le ruban et ouvrir l’écrin</span>
           </p>
-          <span className="text-[0.7rem] text-white/50">Scène de préparation illustrée, personne fictive</span>
+          <span className="text-[0.7rem] text-white/60">Liberté 6 Conashap · Dakar</span>
         </div>
       </div>
 

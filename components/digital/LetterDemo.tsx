@@ -32,7 +32,7 @@ export function LetterDemo() {
           setReplay((r) => r + 1);
         }}
       >
-        <p className="text-sm text-champagne">Démonstration · contenu fictif, rien n’est enregistré</p>
+        <p className="text-sm text-champagne">Aperçu interactif · testez avec votre propre message</p>
         <div>
           <label htmlFor="l-prenom" className="text-sm text-blanc/80">
             Pour

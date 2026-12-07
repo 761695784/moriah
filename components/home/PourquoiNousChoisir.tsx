@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
+import { BrandMotif, BrandWatermark } from "@/components/ui/BrandWatermark";
 import { whatsappDisplay, whatsappLink } from "@/data/site";
 
 const piliers = [
@@ -81,7 +82,9 @@ export function PourquoiNousChoisir() {
       aria-labelledby="titre-pourquoi"
       className="relative overflow-hidden border-t border-bordeaux/10 bg-blanc py-20 md:py-28 lg:py-32"
     >
-      <div className="shell">
+      <BrandMotif tone="light" />
+      <BrandWatermark tone="light" position="right" className="top-[18%]" />
+      <div className="shell relative">
         {/* En-tête éditorial */}
         <div className="js-why-reveal flex flex-wrap items-center justify-between gap-3 border-b border-brun/15 pb-4 text-[0.72rem] uppercase tracking-[0.2em] text-taupe">
           <span>La Maison & notre valeur ajoutée</span>

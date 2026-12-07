@@ -21,10 +21,10 @@ export default function Page() {
       <section className="bg-blanc py-16 md:py-24">
         <div className="shell max-w-[50rem] space-y-6">
           {[
-            ["Éditeur du site", "Raison sociale, forme juridique, adresse, NINEA / RCCM, responsable de la publication : à fournir par Moriah Gift."],
-            ["Hébergement", "Nom et adresse de l’hébergeur : à définir lors du choix de l’hébergement."],
-            ["Conception et réalisation", "Majeli Connect, Dakar."],
-            ["Propriété intellectuelle", "Le logo et l’identité de Moriah Gift appartiennent à Moriah Gift. Les visuels marqués « visuel d’inspiration » sont des illustrations ; les vidéos de la page Réalisations sont publiées avec l’accord des personnes concernées."],
+            ["Éditeur du site", "Moriah Gift — Liberté 6 Conashap, Dakar, Sénégal · contact@moriahgifts.com · +221 77 309 67 27."],
+            ["Hébergement", "Informations d’hébergement disponibles sur demande."],
+            ["Conception et réalisation", "Majeli Connect (majeliconnect.com), Dakar."],
+            ["Propriété intellectuelle", "Le logo, les créations et l’identité de Moriah Gift appartiennent à Moriah Gift. Les vidéos de la page Réalisations sont publiées avec l’accord des personnes concernées."],
           ].map(([t, d]) => (
             <div key={t} className="rounded-[16px] border border-bordeaux/12 bg-bordeaux/[0.02] p-6">
               <h2 className="font-serif text-2xl text-bordeaux">{t}</h2>

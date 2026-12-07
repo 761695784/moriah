@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
+import { BrandMotif, BrandWatermark } from "@/components/ui/BrandWatermark";
 import { useRecipient } from "@/lib/recipient";
 
 export interface CrumbItem {
@@ -85,8 +86,10 @@ export function PageHeader({
         tone === "bordeaux" ? "bg-bordeaux" : "bg-bordeaux-nuit"
       }`}
     >
-      {/* Velours profond + halo champagne */}
+      {/* Velours profond + trame motif logo + halo champagne */}
       <div aria-hidden className={`absolute inset-0 ${bgGradient}`} />
+      <BrandMotif tone="dark" />
+      <BrandWatermark tone="dark" position="right" className="top-[56%]" />
       <div
         aria-hidden
         className="pointer-events-none absolute -right-24 -top-24 h-[420px] w-[420px] rounded-full bg-[radial-gradient(closest-side,rgba(243,217,177,0.18),transparent_72%)] blur-3xl"

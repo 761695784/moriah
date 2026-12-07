@@ -129,19 +129,19 @@ export function RealisationsShowcase() {
       <div className="shell">
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-brun/15 pb-5">
           <p className="text-[0.74rem] font-medium uppercase tracking-[0.2em] text-taupe">
-            Acte IV · L’instant vrai — aucune image générée ici
+            Acte IV · L’instant vrai · Nos réalisations en vidéo
           </p>
           <Link href="/nos-realisations" className="link text-xs">
-            Toutes nos vidéos réelles →
+            Toutes nos vidéos →
           </Link>
         </div>
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,26rem)] lg:items-end">
           <h2 id="titre-realisations" className="t-1">
-            Deux clientes, deux histoires, <span className="italic text-encre">filmées en vrai.</span>
+            Des attentions uniques, <span className="italic text-encre">filmées en vrai.</span>
           </h2>
           <p className="text-[1.02rem]">
-            Moriah Gift débute et choisit la transparence : voici ses deux premières commandes, filmées par la fondatrice telles quelles, au moment de la préparation et de la découverte.
+            Découvrez nos créations capturées à l’atelier, au moment de la préparation et de la découverte, pour vous projeter dans le soin porté à chaque détail.
           </p>
         </div>
 

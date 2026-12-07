@@ -340,7 +340,7 @@ export function AtelierSection() {
                 <span>
                   {webgl
                     ? "Glissez (ou flèches ← →) pour observer l’objet sous tous les angles."
-                    : "Visuel d’inspiration."}
+                    : "Aperçu de personnalisation en direct."}
                 </span>
                 <span>Rendu indicatif confirmé avant fabrication</span>
               </div>

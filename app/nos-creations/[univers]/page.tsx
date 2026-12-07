@@ -43,9 +43,6 @@ export default async function Page({ params }: PageProps<"/nos-creations/[univer
             <div className="overflow-hidden rounded-[12px]">
               <InspirationImage src={u.images[0].src} alt={u.images[0].alt} caption={null} sizes="(max-width: 1023px) 92vw, 40vw" />
             </div>
-            <p className="px-2 pt-2 pb-1 text-right text-[0.68rem] uppercase tracking-[0.14em] text-[#f3d9b1]/65">
-              Visuel d’inspiration
-            </p>
           </div>
         }
       >
@@ -111,8 +108,8 @@ export default async function Page({ params }: PageProps<"/nos-creations/[univer
           {u.images.length > 1 && (
             <Reveal delay={0.1} className="mt-16">
               <div className="flex items-baseline justify-between gap-4 border-b border-brun/12 pb-3">
-                <h2 className="font-serif text-2xl text-bordeaux">Pistes visuelles d’inspiration</h2>
-                <span className="text-xs uppercase tracking-[0.14em] text-taupe">Illustrations</span>
+                <h2 className="font-serif text-2xl text-bordeaux">Galerie de cet univers</h2>
+                <span className="text-xs uppercase tracking-[0.14em] text-taupe">Sur commande</span>
               </div>
               <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
                 {u.images.slice(1).map((im) => (

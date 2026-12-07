@@ -2,12 +2,12 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
-import { contact, whatsappDisplay, whatsappLink } from "@/data/site";
+import { brand, contact, whatsappDisplay, whatsappLink } from "@/data/site";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: "Écrire à Moriah Gift pour une idée de cadeau, une question ou une demande sur mesure.",
+  description: "Écrire à Moriah Gift (Liberté 6 Conashap, Dakar · contact@moriahgifts.com · +221 77 309 67 27) pour une idée de cadeau ou une demande sur mesure.",
   path: "/contact",
 });
 
@@ -18,11 +18,11 @@ export default function Page() {
     <main id="contenu">
       <PageHeader
         crumbs={[{ label: "Contact" }]}
-        eyebrow="Échanger avec l’atelier"
+        eyebrow="Liberté 6 Conashap · Dakar"
         badge={whatsappDisplay}
         title="Parlons de"
         accent="votre idée."
-        lead="Le plus simple : décrire votre cadeau avec le créateur guidé, puis envoyer le récapitulatif. Pour une question rapide ou une photo d’inspiration, écrivez directement sur WhatsApp."
+        lead="Le plus simple : décrire votre cadeau avec le créateur guidé, puis envoyer le récapitulatif. Pour une question rapide, écrivez directement sur WhatsApp ou par e-mail."
         personalize
       />
 
@@ -61,18 +61,10 @@ export default function Page() {
                     WhatsApp direct
                   </span>
                   <h2 className="mt-4 font-serif text-3xl text-bordeaux">WhatsApp</h2>
-                  {wa ? (
-                    <>
-                      <p className="mt-3 text-sm leading-relaxed text-brun/85">
-                        Réponse dans la conversation, photos et inspirations bienvenues.
-                      </p>
-                      <p className="mt-3 font-serif text-xl text-bordeaux">{whatsappDisplay}</p>
-                    </>
-                  ) : (
-                    <p className="mt-3 text-sm text-brun/80">
-                      Le numéro officiel sera publié ici dès sa confirmation par Moriah Gift.
-                    </p>
-                  )}
+                  <p className="mt-3 text-sm leading-relaxed text-brun/85">
+                    Réponse rapide dans la conversation : vos photos et idées sont les bienvenues.
+                  </p>
+                  <p className="mt-3 font-serif text-xl text-bordeaux">{whatsappDisplay}</p>
                 </div>
                 {wa && (
                   <a
@@ -86,35 +78,39 @@ export default function Page() {
                 )}
               </article>
 
-              {/* Carte 3 — E-mail & réseaux */}
+              {/* Carte 3 — Coordonnées & e-mail */}
               <article className="flex flex-col justify-between rounded-[20px] border border-bordeaux/15 bg-blanc p-7 sm:p-8">
                 <div>
-                  <span className="inline-flex rounded-full border border-brun/20 px-3 py-1 text-[0.72rem] text-taupe">
-                    Autres canaux
+                  <span className="inline-flex rounded-full border border-bordeaux/20 bg-bordeaux/[0.04] px-3 py-1 text-[0.72rem] text-bordeaux">
+                    Atelier & e-mail
                   </span>
-                  <h2 className="mt-4 font-serif text-3xl text-bordeaux">E-mail et réseaux</h2>
-                  {contact.email || contact.instagram ? (
-                    <ul className="mt-4 space-y-2.5 text-sm">
-                      {contact.email && (
-                        <li>
-                          <a className="link" href={`mailto:${contact.email}`}>
+                  <h2 className="mt-4 font-serif text-3xl text-bordeaux">Nous trouver</h2>
+                  <dl className="mt-4 space-y-3 text-sm">
+                    <div>
+                      <dt className="text-xs uppercase tracking-[0.14em] text-taupe">Adresse</dt>
+                      <dd className="mt-0.5 font-medium text-encre">{brand.adresse}</dd>
+                    </div>
+                    {contact.email && (
+                      <div>
+                        <dt className="text-xs uppercase tracking-[0.14em] text-taupe">E-mail</dt>
+                        <dd className="mt-0.5">
+                          <a className="link font-medium" href={`mailto:${contact.email}`}>
                             {contact.email}
                           </a>
-                        </li>
-                      )}
-                      {contact.instagram && (
-                        <li>
+                        </dd>
+                      </div>
+                    )}
+                    {contact.instagram && (
+                      <div>
+                        <dt className="text-xs uppercase tracking-[0.14em] text-taupe">Instagram</dt>
+                        <dd className="mt-0.5">
                           <a className="link" href={contact.instagram} target="_blank" rel="noopener noreferrer">
-                            Instagram
+                            Suivre Moriah Gift
                           </a>
-                        </li>
-                      )}
-                    </ul>
-                  ) : (
-                    <p className="mt-3 text-sm leading-relaxed text-brun/80">
-                      Adresse e-mail et réseaux sociaux à confirmer avant la mise en ligne. D’ici là, WhatsApp reste le canal direct de l’atelier.
-                    </p>
-                  )}
+                        </dd>
+                      </div>
+                    )}
+                  </dl>
                 </div>
                 <Link href="/informations-pratiques" className="link mt-8 inline-block text-sm">
                   Voir les informations pratiques →

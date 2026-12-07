@@ -6,6 +6,7 @@ import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { useInView } from "@/hooks/useInView";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { useRecipient } from "@/lib/recipient";
+import { BrandMotif } from "@/components/ui/BrandWatermark";
 
 interface DuoCard {
   nom: string;
@@ -300,11 +301,12 @@ export function UniversShowcase() {
       aria-labelledby="titre-univers"
       className="on-dark relative overflow-hidden bg-bordeaux pt-24 pb-16 md:py-20"
     >
-      {/* Velours profond + halo champagne sous la scène 3D */}
+      {/* Velours profond + motif logo Moriah Gift + halo champagne */}
       <div
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(95%_75%_at_50%_20%,#9b1d33_0%,#801624_45%,#3f0a14_100%)]"
       />
+      <BrandMotif tone="dark" />
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-[58%] h-[42vh] w-[min(90vw,1080px)] -translate-x-1/2 -translate-y-1/2 rounded-[50%] bg-[radial-gradient(closest-side,rgba(243,217,177,0.22),rgba(212,175,124,0.06)_55%,transparent)] blur-3xl"
@@ -568,7 +570,7 @@ export function UniversShowcase() {
 
         {/* Mention discrète en pied de scène */}
         <p className="shell mt-6 text-center text-xs text-[#f3d9b1]/70">
-          Visuels d’inspiration : chaque coffret est composé sur commande selon les disponibilités confirmées avec vous.
+          Chaque coffret est composé sur commande selon vos envies, votre budget et les disponibilités confirmées ensemble.
         </p>
       </div>
     </section>

@@ -116,7 +116,6 @@ export function MomentTransition() {
                 <Link href="/creer-mon-cadeau" className="btn btn-primary">
                   {name ? `Imaginer le cadeau ${de}${name}` : "Imaginer ce moment"}
                 </Link>
-                <span className="text-xs text-white/55">Scène mise en scène, personnes fictives.</span>
               </div>
             </div>
           </div>

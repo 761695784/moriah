@@ -21,7 +21,7 @@ export default function Page() {
         badge="6 vidéos tournées à la main"
         title="Nos réalisations,"
         accent="en vrai."
-        lead="Moriah Gift débute : deux commandes, pour deux clientes. Les vidéos ci-dessous ont été tournées au moment de la préparation et de la remise, sans retouche. Aucune image générée ici."
+        lead="Découvrez nos créations capturées à l’atelier au moment de la préparation et de la remise, en vidéo authentique, sans retouche."
         aside={
           <div className="rounded-[20px] border border-[#f3d9b1]/25 bg-white/[0.04] p-6 backdrop-blur-md">
             <p className="text-[0.72rem] uppercase tracking-[0.18em] text-[#f3d9b1]">

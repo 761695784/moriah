@@ -42,18 +42,17 @@ export function Process() {
     <section ref={root} aria-labelledby="titre-process" className="bg-blanc py-24 md:py-36">
       <div className="shell grid grid-cols-[minmax(0,1fr)] gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-20">
         <figure className="relative lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
-          <div className="aspect-[4/5] overflow-hidden rounded-[3px] md:aspect-[16/11]">
+          <div className="aspect-[4/5] overflow-hidden rounded-[16px] md:aspect-[16/11]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/vie/composition-s.webp"
               srcSet="/assets/vie/composition-s.webp 800w, /assets/vie/composition.webp 1672w"
               sizes="(max-width: 1023px) 92vw, 46vw"
-              alt="Carnet, gourde, mug, parfum, écrin et carte flottent au-dessus d’un coffret ouvert, à côté d’un ruban bordeaux"
+              alt="Carnet, gourde, mug, parfum, écrin et carte au-dessus d’un coffret ouvert, à côté d’un ruban bordeaux"
               loading="lazy"
               className="js-compo size-full object-cover object-[50%_50%]"
             />
           </div>
-          <figcaption className="note-inspiration mt-2">Visuel d’inspiration</figcaption>
         </figure>
         <div>
           <h2 id="titre-process" className="t-1">

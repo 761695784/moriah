@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
+import { BrandMotif, BrandWatermark } from "@/components/ui/BrandWatermark";
+import { DigitalHeroStage } from "@/components/digital/DigitalHeroStage";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
@@ -36,28 +38,28 @@ const autresFormes = [
   {
     titre: "La page d’anniversaire",
     texte: "Une page à son nom, avec vos messages, vos photos et ceux de ses proches réunis au même endroit.",
-    tag: "En préparation",
+    tag: "Sur commande",
   },
   {
     titre: "La page souvenir",
     texte: "Un voyage, une rencontre, une année : une histoire racontée en images et en chapitres à conserver.",
-    tag: "En préparation",
+    tag: "Sur commande",
   },
   {
     titre: "La déclaration",
-    texte: "Pour dire « je t’aime », « merci » ou « pardon » autrement, avec une mise en scène intime.",
-    tag: "En préparation",
+    texte: "Pour dire « je t’aime », « merci » ou « pardon » autrement, dans un écrin digital intime.",
+    tag: "Sur commande",
   },
   {
     titre: "Le cadeau au QR code",
     texte: "Un QR code délicatement glissé dans un coffret physique, qui ouvre une surprise en ligne au scan.",
-    tag: "En préparation",
+    tag: "Sur commande",
   },
 ];
 
 const etapes = [
   { titre: "Vos mots & photos", texte: "Vous choisissez la forme et vous nous confiez vos textes, dates, programme et souvenirs." },
-  { titre: "La mise en scène", texte: "Moriah Gift compose la page ou le site à l’image de votre histoire, dans un écrin soigné." },
+  { titre: "Création sur mesure", texte: "Moriah Gift compose la page ou le site à l’image de votre histoire, dans un écrin soigné." },
   { titre: "Votre validation", texte: "Vous relisez, ajustez et validez chaque détail avant tout partage." },
   { titre: "Lien ou QR code", texte: "Vous recevez un lien privé et, si vous le souhaitez, un QR code à glisser dans un coffret ou un faire-part." },
 ];
@@ -68,26 +70,12 @@ export default function Page() {
       <PageHeader
         crumbs={[{ label: "Cadeaux numériques" }]}
         eyebrow="Créations en ligne · Lien ou QR code"
-        badge="6 formats · Démo disponible"
+        badge="Aperçu interactif en direct"
         title="Des cadeaux qui s’ouvrent"
         accent="avec un lien."
-        lead="Pas une prestation technique : une véritable attention — lettre scellée, site web personnalisé d’invitation de mariage ou page souvenir — qui se reçoit directement sur téléphone."
+        lead="Bien plus qu’un message : une véritable expérience émotionnelle — site web personnalisé d’invitation de mariage, lettre scellée à la cire ou page souvenir — pensée pour être vécue sur téléphone."
         personalize
-        aside={
-          <figure className="overflow-hidden rounded-[18px] border border-[#f3d9b1]/28 bg-bordeaux-nuit/70 p-2 shadow-[0_28px_70px_-24px_rgba(0,0,0,0.8)]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/assets/vie/cadeau-numerique-s.webp"
-              srcSet="/assets/vie/cadeau-numerique-s.webp 800w, /assets/vie/cadeau-numerique.webp 1672w"
-              sizes="(max-width: 1023px) 92vw, 40vw"
-              alt="Une enveloppe scellée posée à côté d’un téléphone"
-              className="aspect-[16/10] w-full rounded-[12px] object-cover"
-            />
-            <figcaption className="px-2 pt-2 pb-1 text-right text-[0.68rem] uppercase tracking-[0.14em] text-[#f3d9b1]/65">
-              Visuel d’inspiration
-            </figcaption>
-          </figure>
-        }
+        aside={<DigitalHeroStage />}
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <Link
@@ -100,14 +88,21 @@ export default function Page() {
             Site d’invitation de mariage
           </Link>
         </div>
+
+        <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#f3d9b1]/85">
+          <li>✦ Compatible iPhone &amp; Android</li>
+          <li>✦ Partage WhatsApp ou QR code</li>
+          <li>✦ 100 % personnalisé à vos noms</li>
+        </ul>
       </PageHeader>
 
-      <section className="bg-blanc py-20 md:py-28">
-        <div className="shell">
+      <section className="relative overflow-hidden bg-blanc py-20 md:py-28">
+        <BrandWatermark tone="light" position="left" className="top-[68%]" />
+        <div className="shell relative">
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-4 border-b border-brun/15 pb-5">
               <div>
-                <p className="text-[0.72rem] uppercase tracking-[0.18em] text-taupe">Formats imaginés</p>
+                <p className="text-[0.72rem] uppercase tracking-[0.18em] text-taupe">Formats signatures</p>
                 <h2 className="mt-2 font-serif text-[clamp(2rem,3.6vw,3rem)] leading-[1.06] text-bordeaux">
                   Les formes possibles
                 </h2>
@@ -129,10 +124,7 @@ export default function Page() {
                     : "bg-bordeaux-nuit"
                 }`}
               >
-                <div
-                  aria-hidden
-                  className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(closest-side,rgba(243,217,177,0.22),transparent_72%)] blur-2xl"
-                />
+                <BrandWatermark tone="dark" position="right" className="opacity-70" />
                 <div className="relative">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#f3d9b1] px-3 py-1 text-[0.7rem] font-medium text-[#3b0b13]">
                     ✦ {item.tag}
@@ -174,10 +166,6 @@ export default function Page() {
               </article>
             ))}
           </Reveal>
-
-          <p className="mt-6 text-xs text-taupe">
-            Offres numériques en cours de structuration : formules, options et modalités exactes confirmées avec vous au moment de votre demande.
-          </p>
         </div>
       </section>
 
@@ -186,17 +174,18 @@ export default function Page() {
           aria-hidden
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_75%_at_20%_15%,#9b1d33_0%,#801624_48%,#4b0b16_100%)]"
         />
+        <BrandMotif tone="dark" />
         <div className="shell relative">
           <Reveal>
             <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:items-end">
               <div>
-                <p className="text-[0.72rem] uppercase tracking-[0.18em] text-[#f3d9b1]">Déroulé prévu</p>
+                <p className="text-[0.72rem] uppercase tracking-[0.18em] text-[#f3d9b1]">En 4 étapes simples</p>
                 <h2 className="mt-2 font-serif text-[clamp(2rem,3.6vw,3rem)] leading-[1.06] text-white">
-                  Comment ça <em className="italic text-[#f3d9b1]">se passera.</em>
+                  Comment nous créons <em className="italic text-[#f3d9b1]">votre page.</em>
                 </h2>
               </div>
               <p className="text-sm leading-relaxed text-white/80">
-                Certaines formes pourront être standardisées, d’autres demanderont un échange préalable et un devis. Ce déroulé est confirmé avec vous dès votre prise de contact.
+                Vous nous confiez votre histoire et vos photos : nous façonnons l’expérience sur mesure et vous validez chaque détail avant le partage.
               </p>
             </div>
           </Reveal>

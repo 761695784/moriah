@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { nav, navSecondaire } from "@/data/site";
+import { BrandWatermark } from "@/components/ui/BrandWatermark";
 import { lockScroll } from "@/lib/animations/lenis-store";
 
 /**
@@ -145,34 +146,76 @@ export function Header() {
       <div
         id="menu-mobile"
         ref={panel}
-        className={`on-dark fixed inset-0 z-40 flex flex-col bg-bordeaux-nuit text-blanc transition-[clip-path] duration-700 ease-[var(--ease-expo)] lg:hidden ${
+        className={`on-dark fixed inset-0 z-40 flex flex-col overflow-hidden bg-bordeaux-nuit text-blanc transition-[clip-path] duration-700 ease-[var(--ease-expo)] lg:hidden ${
           open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]"
         }`}
         aria-hidden={!open}
         inert={!open}
       >
-        <div className="shell flex h-full flex-col pb-10 pt-[calc(var(--header-h)+2rem)]">
+        <BrandWatermark tone="dark" position="right" className="top-[68%]" />
+        <div className="shell relative flex h-full flex-col overflow-y-auto pb-10 pt-[calc(var(--header-h)+1.75rem)]">
           <nav aria-label="Menu mobile">
-            <ul className="space-y-1">
-              {allNav.map((item, i) => (
-                <li key={item.href} style={{ transitionDelay: open ? `${120 + i * 50}ms` : "0ms" }} className={`transition-[opacity,transform] duration-500 ${open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"}`}>
-                  <Link href={item.href} className="block py-1.5 font-serif text-[2.1rem] leading-tight text-blanc">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+            <ul className="space-y-1.5">
+              {allNav.map((item, i) => {
+                const active = isActive(item.href);
+                return (
+                  <li
+                    key={item.href}
+                    style={{ transitionDelay: open ? `${110 + i * 45}ms` : "0ms" }}
+                    className={`transition-[opacity,transform] duration-500 ${
+                      open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+                    }`}
+                  >
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                      className={`flex items-center justify-between gap-3 rounded-[14px] px-3 py-2 font-serif text-[1.95rem] leading-tight transition-colors ${
+                        active
+                          ? "border border-[#f3d9b1]/35 bg-white/[0.07] italic text-[#f3d9b1]"
+                          : "text-blanc/80 hover:text-blanc"
+                      }`}
+                    >
+                      <span className="flex items-center gap-3">
+                        {active && (
+                          <span aria-hidden className="inline-block h-[2px] w-4 shrink-0 rounded-full bg-[#f3d9b1]" />
+                        )}
+                        <span>{item.label}</span>
+                      </span>
+                      {active && (
+                        <span className="shrink-0 rounded-full bg-[#f3d9b1]/15 px-2.5 py-1 font-sans text-[0.62rem] font-medium not-italic uppercase tracking-[0.14em] text-[#f3d9b1]">
+                          Ici
+                        </span>
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
-            <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-2 text-blanc/75">
-              {navSecondaire.map((item) => (
-                <li key={item.href}>
-                  <Link href={item.href} className="py-1">
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
+            <ul className="mt-7 grid grid-cols-2 gap-x-4 gap-y-2.5 border-t border-white/12 pt-6 text-sm">
+              {navSecondaire.map((item) => {
+                const active = isActive(item.href);
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                      className={`inline-flex items-center gap-2 py-1 transition-colors ${
+                        active ? "font-medium text-[#f3d9b1]" : "text-blanc/72 hover:text-blanc"
+                      }`}
+                    >
+                      {active && <span aria-hidden className="size-1.5 rounded-full bg-[#f3d9b1]" />}
+                      <span>{item.label}</span>
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
-          <p className="mt-auto font-serif text-lg italic text-champagne">Chaque attention raconte une histoire.</p>
+          <p className="mt-auto pt-8 font-serif text-lg italic text-champagne">
+            Chaque attention raconte une histoire.
+          </p>
         </div>
       </div>
     </>

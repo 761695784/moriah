@@ -148,7 +148,7 @@ export function LetterExperience({ content, compact = false, replayKey = 0 }: Pr
           )}
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-brun/10 pt-5 font-sans text-sm text-taupe">
-            <span>Démonstration · contenu fictif</span>
+            <span>Aperçu interactif Moriah Gift</span>
             <button
               type="button"
               className="link"

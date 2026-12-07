@@ -5,6 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { idees, ideeImage, pourQui, type Idee, type PourQui } from "@/data/idees";
 import { occasions } from "@/data/occasions";
+import { BrandMotif, BrandWatermark } from "@/components/ui/BrandWatermark";
 import { useRecipient } from "@/lib/recipient";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
@@ -388,11 +389,13 @@ export function IdeesEditorial() {
       aria-labelledby="titre-idees"
       className="on-dark relative overflow-hidden bg-bordeaux py-20 md:py-28 lg:py-32"
     >
-      {/* Velours profond + halos champagne d'ambiance */}
+      {/* Velours profond + motif logo Moriah Gift + halos champagne */}
       <div
         aria-hidden
         className="absolute inset-0 bg-[radial-gradient(95%_70%_at_18%_0%,#9b1d33_0%,#801624_44%,#460a15_100%)]"
       />
+      <BrandMotif tone="dark" />
+      <BrandWatermark tone="dark" position="left" className="top-[22%]" />
       <div
         aria-hidden
         className="pointer-events-none absolute -right-24 top-1/3 h-[520px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(243,217,177,0.16),transparent_70%)] blur-3xl"
@@ -679,7 +682,7 @@ export function IdeesEditorial() {
         {/* Note d'honnêteté + accès catalogue complet */}
         <div className="mt-7 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
           <p className="max-w-[44rem] text-xs leading-relaxed text-[#f3d9b1]/72">
-            Visuels d’illustration. Chaque cadeau est préparé sur commande : les articles sont choisis et achetés pour vous, selon votre budget. Le modèle exact peut varier selon les disponibilités ; il vous est confirmé avant l’achat.
+            Chaque cadeau est préparé sur commande selon votre budget : les articles et personnalisations sont confirmés ensemble avant la préparation.
           </p>
           {resultats.length > 5 && (
             <Link
@@ -744,7 +747,7 @@ export function IdeesEditorial() {
                     src="/assets/idees/coffret-entreprise-s.webp"
                     srcSet="/assets/idees/coffret-entreprise-s.webp 480w, /assets/idees/coffret-entreprise.webp 896w"
                     sizes="(max-width: 1023px) 45vw, 18vw"
-                    alt="Visuel d’illustration de coffrets clients et partenaires"
+                    alt="Coffrets clients et partenaires Moriah Gift"
                     loading="lazy"
                     decoding="async"
                     className="aspect-[4/5] w-full object-cover"
@@ -756,16 +759,13 @@ export function IdeesEditorial() {
                     src="/assets/idees/kit-bienvenue-s.webp"
                     srcSet="/assets/idees/kit-bienvenue-s.webp 480w, /assets/idees/kit-bienvenue.webp 896w"
                     sizes="(max-width: 1023px) 40vw, 16vw"
-                    alt="Visuel d’illustration d’un kit de bienvenue collaborateur"
+                    alt="Kit de bienvenue collaborateur Moriah Gift"
                     loading="lazy"
                     decoding="async"
                     className="aspect-[4/5] w-full object-cover"
                   />
                 </div>
               </div>
-              <p className="mt-4 text-right text-[0.66rem] uppercase tracking-[0.14em] text-[#f3d9b1]/60">
-                Visuels d’illustration
-              </p>
             </div>
           </div>
         </div>

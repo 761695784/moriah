@@ -1,5 +1,5 @@
 /** Visuel généré présenté comme une inspiration (jamais comme un produit en stock). */
-export function InspirationImage({ src, alt, className, sizes = "(max-width: 767px) 100vw, 40vw", ratio = "aspect-[4/5]", caption = "Visuel d’inspiration" }: { src: string; alt: string; className?: string; sizes?: string; ratio?: string; caption?: string | null }) {
+export function InspirationImage({ src, alt, className, sizes = "(max-width: 767px) 100vw, 40vw", ratio = "aspect-[4/5]", caption = null }: { src: string; alt: string; className?: string; sizes?: string; ratio?: string; caption?: string | null }) {
   return (
     <figure className={className}>
       <div className={`${ratio} overflow-hidden rounded-[3px] bg-bordeaux/5`}>

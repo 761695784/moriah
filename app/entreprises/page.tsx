@@ -49,7 +49,7 @@ export default function Page() {
                   src="/assets/idees/coffret-entreprise-s.webp"
                   srcSet="/assets/idees/coffret-entreprise-s.webp 480w, /assets/idees/coffret-entreprise.webp 896w"
                   sizes="(max-width: 1023px) 46vw, 20vw"
-                  alt="Visuel d’illustration de coffrets clients et partenaires"
+                  alt="Coffrets clients et partenaires Moriah Gift"
                   className="aspect-[4/5] w-full object-cover"
                 />
               </div>
@@ -59,14 +59,11 @@ export default function Page() {
                   src="/assets/idees/kit-bienvenue-s.webp"
                   srcSet="/assets/idees/kit-bienvenue-s.webp 480w, /assets/idees/kit-bienvenue.webp 896w"
                   sizes="(max-width: 1023px) 40vw, 18vw"
-                  alt="Visuel d’illustration d’un kit de bienvenue collaborateur"
+                  alt="Kit de bienvenue collaborateur Moriah Gift"
                   className="aspect-[4/5] w-full object-cover"
                 />
               </div>
             </div>
-            <p className="mt-3 text-right text-[0.68rem] uppercase tracking-[0.14em] text-[#f3d9b1]/60">
-              Visuels d’illustration
-            </p>
           </div>
         }
       >
@@ -140,7 +137,7 @@ export default function Page() {
               </div>
               <div className="md:col-span-5 md:border-l md:border-white/12 md:pl-8">
                 <p className="text-sm leading-relaxed text-[#f3d9b1]/80">
-                  Moriah Gift débute et ne présente pas encore de références professionnelles : chaque demande est étudiée avec soin, au cas par cas et sans engagement.
+                  Chaque demande professionnelle est étudiée sur mesure, avec proposition personnalisée et sans engagement.
                 </p>
                 <div className="mt-6 flex flex-col gap-3">
                   <Link
