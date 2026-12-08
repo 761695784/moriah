@@ -16,12 +16,12 @@ export default function Page() {
         eyebrow="Cadre légal"
         title="Mentions"
         accent="légales."
-        lead="Page à compléter avec les informations officielles de l’entreprise avant la mise en ligne."
+        lead="Page en cours de complément avec les informations officielles de l’entreprise."
       />
       <section className="bg-blanc py-16 md:py-24">
         <div className="shell max-w-[50rem] space-y-6">
           {[
-            ["Éditeur du site", "Moriah Gift — Liberté 6 Conashap, Dakar, Sénégal · contact@moriahgifts.com · +221 77 309 67 27."],
+            ["Éditeur du site", "Moriah Gift — Dieuppeul, près de l’Université Dakar Bourguiba, Dakar, Sénégal · contact@moriahgifts.com · +221 77 309 67 27."],
             ["Hébergement", "Informations d’hébergement disponibles sur demande."],
             ["Conception et réalisation", "Majeli Connect (majeliconnect.com), Dakar."],
             ["Propriété intellectuelle", "Le logo, les créations et l’identité de Moriah Gift appartiennent à Moriah Gift. Les vidéos de la page Réalisations sont publiées avec l’accord des personnes concernées."],

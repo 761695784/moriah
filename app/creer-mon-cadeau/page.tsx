@@ -6,8 +6,8 @@ import { whatsappDisplay } from "@/data/site";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Créer mon cadeau",
-  description: "Décrivez la personne, l’occasion et votre budget : Moriah Gift vous propose une composition sur mesure. Votre demande est prête à envoyer sur WhatsApp.",
+  title: "Créer un cadeau personnalisé sur mesure",
+  description: "Créez votre cadeau personnalisé à Dakar : la personne, l’occasion, votre budget. Moriah Gift vous propose une composition sur mesure, à valider sur WhatsApp.",
   path: "/creer-mon-cadeau",
 });
 

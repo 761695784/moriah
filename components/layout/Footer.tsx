@@ -93,7 +93,7 @@ export function Footer() {
       <div className="relative border-t border-blanc/12">
         <div className="shell grid grid-cols-1 items-center gap-4 py-6 text-xs text-blanc/60 md:grid-cols-3">
           <p className="text-center md:text-left">
-            © 2026 Moriah Gift · Liberté 6 Conashap, Dakar
+            © 2026 Moriah Gift · Dieuppeul, Dakar
           </p>
 
           <p className="text-center">

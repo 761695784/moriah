@@ -7,9 +7,9 @@ import { DigitalHeroStage } from "@/components/digital/DigitalHeroStage";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Cadeaux numériques",
+  title: "Cadeaux numériques : lettre, invitation, souvenirs",
   description:
-    "Lettres à ouvrir, site web personnalisé d’invitation de mariage, pages d’anniversaire et souvenirs en ligne : les créations numériques de Moriah Gift, à partager par lien ou QR code.",
+    "Lettre à ouvrir, invitation de mariage en ligne, page d’anniversaire, album souvenir : des cadeaux numériques personnalisés à offrir par lien ou QR code.",
   path: "/cadeaux-numeriques",
 });
 

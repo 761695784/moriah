@@ -7,7 +7,7 @@ import { realisations } from "@/data/realisations";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Nos réalisations",
+  title: "Réalisations : nos cadeaux personnalisés en vidéo",
   description: "Les premières commandes de Moriah Gift, filmées telles quelles : un coffret gravé autour de la musique et une composition offerte à une jeune femme.",
   path: "/nos-realisations",
 });

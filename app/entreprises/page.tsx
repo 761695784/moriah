@@ -6,8 +6,8 @@ import { whatsappDisplay, whatsappLink } from "@/data/site";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Cadeaux d’entreprise",
-  description: "Objets personnalisés, coffrets collaborateurs, cadeaux de remerciement et attentions événementielles : étudions ensemble votre demande.",
+  title: "Cadeaux d’entreprise personnalisés à Dakar",
+  description: "Cadeaux d’entreprise à Dakar : objets personnalisés, coffrets collaborateurs et clients, cadeaux de remerciement et attentions pour vos événements.",
   path: "/entreprises",
 });
 

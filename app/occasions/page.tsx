@@ -7,8 +7,8 @@ import { getUnivers } from "@/data/univers";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Idées par occasion",
-  description: "Anniversaire, amour, mariage, remerciement, fêtes, événements professionnels : des pistes de cadeaux personnalisés pour chaque occasion.",
+  title: "Cadeaux pour anniversaire, mariage, naissance",
+  description: "Anniversaire, Saint-Valentin, mariage, naissance, remerciement, fêtes, événements pro : des idées de cadeaux personnalisés à Dakar pour chaque occasion.",
   path: "/occasions",
 });
 

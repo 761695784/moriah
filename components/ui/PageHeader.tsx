@@ -1,10 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { BrandMotif, BrandWatermark } from "@/components/ui/BrandWatermark";
 import { useRecipient } from "@/lib/recipient";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema } from "@/lib/seo/schema";
 
 export interface CrumbItem {
   label: string;
@@ -53,6 +56,7 @@ export function PageHeader({
 }: PageHeaderProps) {
   const root = useRef<HTMLElement>(null);
   const recipient = useRecipient().trim();
+  const pathname = usePathname();
 
   useGSAP(
     () => {
@@ -105,6 +109,7 @@ export function PageHeader({
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             {crumbs && crumbs.length > 0 ? (
               <nav aria-label="Fil d’Ariane" className="flex flex-wrap items-center gap-1.5">
+                <JsonLd data={breadcrumbSchema(crumbs.map((c) => ({ name: c.label, path: c.href ?? pathname })))} />
                 <Link href="/" className="text-white/65 transition-colors hover:text-[#f3d9b1]">
                   Accueil
                 </Link>

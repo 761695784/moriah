@@ -8,9 +8,9 @@ import { idees } from "@/data/idees";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Idées cadeaux",
+  title: "Idées cadeaux à Dakar pour elle, lui et les enfants",
   description:
-    "Idées de cadeaux pour elle, pour lui, pour les enfants, un couple, les parents ou l’entreprise : anniversaire, surprise, mariage, naissance, fêtes. Composés sur commande à Dakar.",
+    "Idées cadeaux pour elle, pour lui, les enfants, un couple ou l’entreprise : anniversaire, mariage, naissance, fêtes. Composés sur commande à Dakar.",
   path: "/idees-cadeaux",
 });
 

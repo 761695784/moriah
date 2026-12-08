@@ -3,10 +3,12 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { faqSchema } from "@/lib/seo/schema";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Questions fréquentes",
-  description: "Comment commander, personnaliser, choisir un budget : les réponses aux questions fréquentes sur Moriah Gift.",
+  title: "FAQ : commander un cadeau personnalisé",
+  description: "Comment commander un cadeau personnalisé à Dakar, que peut-on graver, comment fixer son budget : les réponses aux questions fréquentes sur Moriah Gift.",
   path: "/faq",
 });
 
@@ -17,7 +19,7 @@ const faq = [
   { q: "Que peut-on personnaliser ?", r: "Moriah Gift a déjà personnalisé des carnets, gourdes et stylos (prénom, motif) ainsi que des mugs. Les possibilités exactes dépendent des objets disponibles et vous sont confirmées." },
   { q: "Les visuels du site sont-ils exactement identiques à ma commande ?", r: "Chaque cadeau est préparé sur commande selon votre budget et vos envies : nous vous confirmons les modèles exacts et les personnalisations avant la préparation. Nos réalisations en vidéo montrent aussi des commandes déjà livrées." },
   { q: "Quels sont les délais ?", r: "Ils dépendent de la composition et de la personnalisation. Moriah Gift vous les indique au moment de la demande." },
-  { q: "Livrez-vous ? Comment payer ?", r: "Les zones de remise, les frais et les moyens de paiement sont en cours de définition et seront précisés avant la mise en ligne du site." },
+  { q: "Livrez-vous ? Comment payer ?", r: "Les zones de remise, les frais et les moyens de paiement sont en cours de définition : Moriah Gift vous les précise au moment de votre demande." },
   { q: "Puis-je proposer une idée qui n’est pas sur le site ?", r: "Oui, c’est même l’esprit de Moriah Gift. Décrivez-la dans le créateur, à l’étape des goûts ou des précisions." },
   { q: "Les cadeaux numériques sont-ils disponibles ?", r: "Ils sont en préparation. Vous pouvez déjà essayer la démonstration de lettre à ouvrir et nous faire part de votre idée." },
 ];
@@ -25,6 +27,7 @@ const faq = [
 export default function Page() {
   return (
     <main id="contenu">
+      <JsonLd data={faqSchema(faq)} />
       <PageHeader
         crumbs={[{ label: "Questions fréquentes" }]}
         eyebrow="Transparence & repères"

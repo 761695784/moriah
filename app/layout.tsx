@@ -5,6 +5,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { pageMetadata } from "@/lib/seo/metadata";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { organizationSchema } from "@/lib/seo/schema";
 import "./globals.css";
 
 /* Polices servies en local (licence OFL 1.1, paquets @fontsource) */
@@ -41,8 +43,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${bodoni.variable} ${jost.variable} ${pinyon.variable}`}>
+    <html lang="fr-SN" className={`${bodoni.variable} ${jost.variable} ${pinyon.variable}`}>
       <body>
+        <JsonLd data={organizationSchema()} />
         <a href="#contenu" className="skip-link">
           Aller au contenu
         </a>

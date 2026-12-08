@@ -7,7 +7,7 @@ import { InspirationImage } from "@/components/ui/InspirationImage";
 import { VideoClip } from "@/components/media/VideoClip";
 import { univers, getUnivers, statutLabel } from "@/data/univers";
 import { getRealisation } from "@/data/realisations";
-import { pageMetadata } from "@/lib/seo/metadata";
+import { clip, pageMetadata } from "@/lib/seo/metadata";
 
 export function generateStaticParams() {
   return univers.map((u) => ({ univers: u.slug }));
@@ -17,7 +17,12 @@ export async function generateMetadata({ params }: PageProps<"/nos-creations/[un
   const { univers: slug } = await params;
   const u = getUnivers(slug);
   if (!u) return {};
-  return pageMetadata({ title: u.nom, description: `${u.accroche} ${u.texte}`.slice(0, 158), path: `/nos-creations/${u.slug}` });
+  return pageMetadata({
+    title: `${u.nom} à Dakar`,
+    description: clip(`${u.nom} sur commande à Dakar. ${u.accroche} ${u.texte}`),
+    path: `/nos-creations/${u.slug}`,
+    image: u.images[0] ? { url: `${u.images[0].src}.webp`, alt: u.images[0].alt } : undefined,
+  });
 }
 
 export default async function Page({ params }: PageProps<"/nos-creations/[univers]">) {

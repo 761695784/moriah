@@ -5,8 +5,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Informations pratiques",
-  description: "Commande, paiement, remise et délais : ce qui est défini et ce qui reste à confirmer chez Moriah Gift.",
+  title: "Commande, remise et délais",
+  description: "Commander un cadeau personnalisé chez Moriah Gift à Dakar : demande, proposition, validation. Paiement, remise et délais précisés à chaque commande.",
   path: "/informations-pratiques",
 });
 
@@ -14,7 +14,7 @@ const lignes = [
   { t: "Commande", etat: "Défini", d: "Par le créateur de cadeau ou directement sur WhatsApp. Une proposition vous est faite avant tout engagement." },
   { t: "Personnalisation", etat: "Défini", d: "Confirmée avec vous avant d’être lancée : texte, écriture, motif, couleurs." },
   { t: "Paiement", etat: "À confirmer", d: "Modalités en cours de définition (paiement à la commande, Wave, Orange Money… à préciser)." },
-  { t: "Remise et livraison", etat: "À confirmer", d: "Zones desservies, frais et délais seront publiés avant la mise en ligne." },
+  { t: "Remise et livraison", etat: "À confirmer", d: "Zones desservies, frais et délais : précisés au moment de votre demande, en attendant leur publication ici." },
   { t: "Délais de préparation", etat: "Au cas par cas", d: "Indiqués au moment de la demande selon la composition." },
   { t: "Conditions de vente", etat: "À rédiger", d: "Document en préparation." },
 ];

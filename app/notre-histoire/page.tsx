@@ -5,9 +5,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Notre histoire",
+  title: "Notre histoire, une maison de cadeaux à Dakar",
   description:
-    "Fondée à Dakar par Elisabeth Aissatou LEYE, Moriah Gift puise son inspiration dans le mont Moriah et transforme chaque intention en cadeau personnalisé, physique ou numérique.",
+    "Fondée à Dakar par Elisabeth Aissatou LEYE, Moriah Gift transforme chaque intention en cadeau personnalisé, physique ou numérique. Découvrez son histoire.",
   path: "/notre-histoire",
 });
 

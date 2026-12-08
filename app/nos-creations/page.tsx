@@ -9,8 +9,8 @@ import { univers, statutLabel } from "@/data/univers";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Nos créations",
-  description: "Objets personnalisés, beauté et parfums, bijoux, mode, coffrets sur mesure, souvenirs et cadeaux numériques : les univers de Moriah Gift.",
+  title: "Objets personnalisés, coffrets et bijoux",
+  description: "Objets personnalisés gravés, coffrets sur mesure, beauté et parfums, bijoux, mode, souvenirs et cadeaux numériques : les univers de Moriah Gift à Dakar.",
   path: "/nos-creations",
 });
 
@@ -20,7 +20,7 @@ export default function Page() {
       <PageHeader
         crumbs={[{ label: "Nos créations" }]}
         eyebrow="Sept univers d’attentions"
-        badge="Sur commande · Liberté 6 Conashap"
+        badge="Sur commande · Dieuppeul, Dakar"
         title="Nos créations,"
         accent="pensées pour une seule personne."
         lead="Moriah Gift ne vend pas un catalogue figé : chaque univers est un point de départ pour imaginer une attention qui ressemble vraiment à celle ou celui qui l’ouvrira."

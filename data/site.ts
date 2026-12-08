@@ -7,8 +7,8 @@ export const brand = {
   name: "Moriah Gift",
   signature: "Chaque attention raconte une histoire.",
   signatureCommerciale: "Bien plus qu’un cadeau, une attention qui vous ressemble.",
-  adresse: "Liberté 6 Conashap, Dakar, Sénégal",
-  ville: "Liberté 6 Conashap · Dakar, Sénégal",
+  adresse: "Dieuppeul, près de l’Université Dakar Bourguiba, Dakar, Sénégal",
+  ville: "Dieuppeul · Dakar, Sénégal",
 };
 
 /** Numéro WhatsApp professionnel au format international sans « + » ni espaces (Sénégal : +221 77 309 67 27). */
@@ -21,7 +21,7 @@ export const whatsappDisplay = "+221 77 309 67 27";
 /** Coordonnées officielles de Moriah Gift. */
 export const contact = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@moriahgifts.com",
-  adresse: "Liberté 6 Conashap, Dakar, Sénégal",
+  adresse: "Dieuppeul, près de l’Université Dakar Bourguiba, Dakar, Sénégal",
   instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || null,
   tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL || null,
   facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || null,

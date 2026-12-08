@@ -122,9 +122,6 @@ export function PourquoiNousChoisir() {
                   aria-hidden
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#3b0b13] via-[#3b0b13]/45 to-transparent"
                 />
-                <span className="absolute left-4 top-4 rounded-full border border-[#f3d9b1]/45 bg-bordeaux-nuit/75 px-3 py-1 text-[0.7rem] uppercase tracking-[0.14em] text-[#f3d9b1] backdrop-blur-md">
-                  Elisabeth Aissatou LEYE · Fondatrice
-                </span>
               </div>
 
               <div className="on-dark relative bg-bordeaux-nuit px-6 pb-7 pt-3 text-white sm:px-7">

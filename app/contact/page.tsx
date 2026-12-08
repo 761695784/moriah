@@ -6,8 +6,8 @@ import { brand, contact, whatsappDisplay, whatsappLink } from "@/data/site";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Contact",
-  description: "Écrire à Moriah Gift (Liberté 6 Conashap, Dakar · contact@moriahgifts.com · +221 77 309 67 27) pour une idée de cadeau ou une demande sur mesure.",
+  title: "Contact et commande de cadeaux à Dakar",
+  description: "Écrire à Moriah Gift (Dieuppeul, Dakar · contact@moriahgifts.com · +221 77 309 67 27) pour une idée de cadeau ou une demande sur mesure.",
   path: "/contact",
 });
 
@@ -18,7 +18,7 @@ export default function Page() {
     <main id="contenu">
       <PageHeader
         crumbs={[{ label: "Contact" }]}
-        eyebrow="Liberté 6 Conashap · Dakar"
+        eyebrow="Dieuppeul · Dakar"
         badge={whatsappDisplay}
         title="Parlons de"
         accent="votre idée."
