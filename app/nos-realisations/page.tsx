@@ -3,12 +3,14 @@ import type { Metadata } from "next";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { VideoClip } from "@/components/media/VideoClip";
-import { realisations } from "@/data/realisations";
+import { MariageDabaShowcase } from "@/components/realisations/MariageDabaShowcase";
+import { realisationNumerique, realisations } from "@/data/realisations";
 import { pageMetadata } from "@/lib/seo/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Réalisations : nos cadeaux personnalisés en vidéo",
-  description: "Les premières commandes de Moriah Gift, filmées telles quelles : un coffret gravé autour de la musique et une composition offerte à une jeune femme.",
+  title: "Réalisations : nos cadeaux personnalisés et créations numériques",
+  description:
+    "Coffrets gravés filmés à l’atelier et créations numériques en ligne, dont le site de mariage de Daba Diarra & Daniel Dione co-réalisé avec Majeli Connect.",
   path: "/nos-realisations",
 });
 
@@ -17,18 +19,18 @@ export default function Page() {
     <main id="contenu">
       <PageHeader
         crumbs={[{ label: "Réalisations" }]}
-        eyebrow="Authenticité · Vraies commandes"
-        badge="6 vidéos tournées à la main"
+        eyebrow="Authenticité · Créations physiques & numériques"
+        badge="Vidéos d’atelier & site en ligne"
         title="Nos réalisations,"
         accent="en vrai."
-        lead="Découvrez nos créations capturées à l’atelier au moment de la préparation et de la remise, en vidéo authentique, sans retouche."
+        lead="Découvrez nos créations capturées à l’atelier au moment de la préparation et de la remise, ainsi que notre réalisation numérique en ligne co-créée avec Majeli Connect."
         aside={
           <div className="rounded-[20px] border border-[#f3d9b1]/25 bg-white/[0.04] p-6 backdrop-blur-md">
             <p className="text-[0.72rem] uppercase tracking-[0.18em] text-[#f3d9b1]">
-              Promesse de transparence
+              Preuves d’atelier &amp; du numérique
             </p>
             <p className="mt-3 font-serif text-xl italic leading-snug text-white">
-              « Montrer ce qui a vraiment quitté l’atelier, tel qu’il a été préparé et offert. »
+              « Montrer ce qui a vraiment quitté l’atelier — en coffret comme en ligne. »
             </p>
             <div className="mt-5 flex flex-wrap gap-2">
               {realisations.map((r, idx) => (
@@ -40,6 +42,12 @@ export default function Page() {
                   0{idx + 1} · {r.titre}
                 </a>
               ))}
+              <a
+                href={`#${realisationNumerique.slug}`}
+                className="inline-flex min-h-9 items-center rounded-full bg-[#f3d9b1] px-3.5 text-xs font-medium text-[#3b0b13] transition-colors hover:bg-white"
+              >
+                03 · Mariage Daba &amp; Daniel (En ligne)
+              </a>
             </div>
           </div>
         }
@@ -143,7 +151,41 @@ export default function Page() {
         );
       })}
 
-      <section className="bg-blanc py-20 md:py-24">
+      {/* Réalisation 03 : Cadeau numérique en ligne (Mariage Daba & Daniel × Majeli Connect) */}
+      <section
+        id={realisationNumerique.slug}
+        aria-labelledby="titre-daba-daniel"
+        className="scroll-mt-20 bg-blanc py-20 md:py-28"
+      >
+        <div className="shell">
+          <Reveal>
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-brun/15 pb-5">
+              <div>
+                <p className="text-[0.72rem] uppercase tracking-[0.18em] text-taupe">
+                  Réalisation 03 · Cadeau numérique sur mesure
+                </p>
+                <h2 id="titre-daba-daniel" className="mt-2 font-serif text-[clamp(2rem,3.6vw,3.1rem)] leading-[1.05] text-bordeaux">
+                  Un patrimoine de mariage <em className="italic">vivant en ligne.</em>
+                </h2>
+              </div>
+              <a
+                href={realisationNumerique.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link text-sm"
+              >
+                Ouvrir {realisationNumerique.urlLabel} ↗
+              </a>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <MariageDabaShowcase />
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="bg-blanc pb-20 md:pb-24">
         <div className="shell">
           <Reveal>
             <div className="flex flex-wrap items-center justify-between gap-6 rounded-[22px] border border-bordeaux/15 bg-bordeaux/[0.03] p-8 sm:p-10">

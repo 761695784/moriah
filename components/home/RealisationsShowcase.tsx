@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { VideoClip } from "@/components/media/VideoClip";
+import { MariageDabaShowcase } from "@/components/realisations/MariageDabaShowcase";
 import { realisations, type Clip } from "@/data/realisations";
 
 function ClipVivant({ clip }: { clip: Clip }) {
@@ -222,6 +223,11 @@ export function RealisationsShowcase() {
               </article>
             );
           })}
+
+          {/* Réalisation numérique en ligne — Mariage de Daba & Daniel (co-réalisé avec Majeli Connect) */}
+          <div className="pt-4">
+            <MariageDabaShowcase compact />
+          </div>
         </div>
       </div>
     </section>

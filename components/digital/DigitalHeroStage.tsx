@@ -3,18 +3,17 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
+import { realisationNumerique } from "@/data/realisations";
 import { useRecipient } from "@/lib/recipient";
 
 /**
  * Mise en scène interactive pour le Hero de /cadeaux-numeriques :
- * un véritable aperçu smartphone cliquable basculant entre un site web personnalisé
- * d'invitation de mariage (avec RSVP cliquable) et une lettre scellée à la cire,
- * accompagné d'une carte QR code flottante.
+ * smartphone réaliste présentant la vraie réalisation en ligne de Daba Diarra & Daniel Dione
+ * (co-créée avec Majeli Connect) + bascule vers la lettre numérique scellée à la cire.
  */
 export function DigitalHeroStage() {
   const root = useRef<HTMLDivElement>(null);
   const [mode, setMode] = useState<"mariage" | "lettre">("mariage");
-  const [rsvpOk, setRsvpOk] = useState(false);
   const recipient = useRecipient().trim();
 
   useGSAP(
@@ -47,7 +46,7 @@ export function DigitalHeroStage() {
             mode === "mariage" ? "bg-[#f3d9b1] text-[#3b0b13]" : "text-white/80 hover:text-white"
           }`}
         >
-          Site de mariage
+          Daba &amp; Daniel · Réel
         </button>
         <button
           type="button"
@@ -66,66 +65,35 @@ export function DigitalHeroStage() {
         <div aria-hidden className="mx-auto mb-2 h-4 w-24 rounded-full bg-black/80" />
 
         {/* Écran interne */}
-        <div className="on-light relative min-h-[385px] overflow-hidden rounded-[28px] bg-[#F8F5EF] text-encre">
+        <div className="relative min-h-[410px] overflow-hidden rounded-[28px] bg-bordeaux-nuit text-white">
           {mode === "mariage" ? (
-            <div className="flex h-full flex-col">
-              {/* Bannière mariage velours */}
-              <div className="on-dark relative overflow-hidden bg-[radial-gradient(95%_90%_at_50%_0%,#9b1d33_0%,#5c0e1c_65%,#3b0b13_100%)] px-4 pb-5 pt-5 text-center text-white">
-                <p className="text-[0.58rem] uppercase tracking-[0.24em] text-[#f3d9b1]">
-                  Invitation de mariage
-                </p>
-                <p className="script mt-2 text-[2rem] leading-none text-white">
-                  Aminata &amp; Ousmane
-                </p>
-                <div className="mt-2.5 inline-flex items-center gap-2 rounded-full border border-[#f3d9b1]/35 bg-white/8 px-3 py-0.5 text-[0.64rem] text-[#f3d9b1]">
-                  <span>14 Juin 2026</span>
-                  <span aria-hidden>·</span>
-                  <span>Dakar</span>
-                </div>
-              </div>
-
-              {/* Contenu du site de mariage */}
-              <div className="flex flex-1 flex-col justify-between p-4">
-                <div>
-                  <p className="text-center font-serif text-xs italic text-brun">
-                    « Deux histoires qui n’en forment plus qu’une. »
-                  </p>
-
-                  <div className="mt-3.5 grid grid-cols-2 gap-2">
-                    <div className="rounded-[12px] border border-bordeaux/15 bg-white p-2.5 text-center">
-                      <p className="text-[0.58rem] uppercase tracking-[0.14em] text-taupe">Cérémonie</p>
-                      <p className="mt-0.5 font-serif text-sm font-medium text-bordeaux">15h30</p>
-                      <p className="text-[0.62rem] text-brun/80">Point E · Dakar</p>
-                    </div>
-                    <div className="rounded-[12px] border border-bordeaux/15 bg-white p-2.5 text-center">
-                      <p className="text-[0.58rem] uppercase tracking-[0.14em] text-taupe">Réception</p>
-                      <p className="mt-0.5 font-serif text-sm font-medium text-bordeaux">19h30</p>
-                      <p className="text-[0.62rem] text-brun/80">Corniche Ouest</p>
-                    </div>
-                  </div>
-
-                  <div className="mt-2.5 flex items-center justify-between rounded-[12px] border border-bordeaux/12 bg-bordeaux/[0.04] px-3 py-2 text-[0.66rem] text-brun">
-                    <span>Itinéraire &amp; galerie photos</span>
-                    <span className="font-medium text-bordeaux">Inclus ✓</span>
-                  </div>
-                </div>
-
-                {/* Bouton RSVP interactif dans l'aperçu */}
-                <button
-                  type="button"
-                  onClick={() => setRsvpOk((v) => !v)}
-                  className={`mt-4 w-full rounded-full py-2.5 text-[0.72rem] font-medium transition-colors ${
-                    rsvpOk
-                      ? "bg-[#25D366] text-white"
-                      : "bg-bordeaux text-white hover:bg-bordeaux-nuit"
-                  }`}
+            <div className="relative flex min-h-[410px] flex-col justify-end">
+              {/* Vraie capture mobile du site mariage-daba.netlify.app */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`${realisationNumerique.mobileCapture.src}-s.webp`}
+                srcSet={`${realisationNumerique.mobileCapture.src}-s.webp 420w, ${realisationNumerique.mobileCapture.src}.webp 780w`}
+                sizes="300px"
+                alt={realisationNumerique.mobileCapture.alt}
+                className="absolute inset-0 size-full object-cover object-top"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#1f0409] via-[#1f0409]/70 to-transparent"
+              />
+              <div className="relative z-10 p-3.5">
+                <a
+                  href={realisationNumerique.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#f3d9b1] py-2.5 text-[0.74rem] font-medium text-[#3b0b13] shadow-lg transition-colors hover:bg-white"
                 >
-                  {rsvpOk ? "Présence confirmée ✓" : "Confirmer ma présence (RSVP)"}
-                </button>
+                  Visiter le vrai site ↗
+                </a>
               </div>
             </div>
           ) : (
-            <div className="on-dark flex min-h-[385px] flex-col items-center justify-between bg-[radial-gradient(95%_85%_at_50%_15%,#580e1c_0%,#3b0b13_65%,#22050a_100%)] p-5 text-center text-white">
+            <div className="on-dark flex min-h-[410px] flex-col items-center justify-between bg-[radial-gradient(95%_85%_at_50%_15%,#580e1c_0%,#3b0b13_65%,#22050a_100%)] p-5 text-center text-white">
               <p className="text-[0.58rem] uppercase tracking-[0.22em] text-[#f3d9b1]/90">
                 Lettre numérique scellée
               </p>
@@ -158,34 +126,21 @@ export function DigitalHeroStage() {
         </div>
       </div>
 
-      {/* Carte flottante QR Code (positionnée à l'extérieur droite sans couvrir le bouton RSVP) */}
-      <div className="js-dig-float-1 pointer-events-none absolute -right-4 -bottom-4 z-20 hidden rounded-[16px] border border-[#f3d9b1]/35 bg-bordeaux-nuit/95 p-3 shadow-[0_20px_45px_-14px_rgba(0,0,0,0.85)] backdrop-blur-md lg:block">
-        <div className="flex items-center gap-2.5">
-          {/* Mini motif QR graphique */}
-          <svg aria-hidden viewBox="0 0 36 36" className="size-10 rounded-[6px] bg-[#F8F5EF] p-1 text-bordeaux-nuit">
-            <rect x="2" y="2" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" strokeWidth="2.5" />
-            <rect x="5" y="5" width="4" height="4" fill="currentColor" />
-            <rect x="24" y="2" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" strokeWidth="2.5" />
-            <rect x="27" y="5" width="4" height="4" fill="currentColor" />
-            <rect x="2" y="24" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" strokeWidth="2.5" />
-            <rect x="5" y="27" width="4" height="4" fill="currentColor" />
-            <rect x="16" y="15" width="4" height="4" fill="#801624" />
-            <rect x="22" y="16" width="4" height="4" fill="currentColor" />
-            <rect x="16" y="22" width="4" height="4" fill="currentColor" />
-            <rect x="24" y="24" width="5" height="5" fill="currentColor" />
-            <rect x="30" y="29" width="4" height="4" fill="#801624" />
-          </svg>
-          <div>
-            <p className="text-[0.62rem] uppercase tracking-[0.16em] text-[#f3d9b1]">QR Code inclus</p>
-            <p className="text-[0.72rem] text-white/85">Sur faire-part ou coffret</p>
-          </div>
-        </div>
-      </div>
+      {/* Badge flottant Co-création Majeli Connect */}
+      <a
+        href={realisationNumerique.partenaire.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="js-dig-float-1 absolute -right-4 -bottom-4 z-20 hidden rounded-[16px] border border-[#f3d9b1]/40 bg-bordeaux-nuit/95 px-3.5 py-2.5 shadow-[0_20px_45px_-14px_rgba(0,0,0,0.85)] backdrop-blur-md transition-colors hover:border-[#f3d9b1] lg:block"
+      >
+        <p className="text-[0.6rem] uppercase tracking-[0.16em] text-[#f3d9b1]">Co-réalisé avec</p>
+        <p className="text-xs font-medium text-white">Majeli Connect ↗</p>
+      </a>
 
-      {/* Pilule flottante lien privé (positionnée à gauche sans couvrir le titre interne) */}
+      {/* Pilule flottante site réel en ligne */}
       <div className="js-dig-float-2 pointer-events-none absolute -left-8 bottom-24 z-20 hidden items-center gap-2 rounded-full border border-[#f3d9b1]/35 bg-bordeaux-nuit/95 px-3.5 py-2 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.85)] backdrop-blur-md lg:inline-flex">
         <span className="size-2 rounded-full bg-[#25D366]" aria-hidden />
-        <span className="text-[0.7rem] text-white/90">Partage WhatsApp instantané</span>
+        <span className="text-[0.7rem] text-white/90">Vraie réalisation en ligne</span>
       </div>
     </div>
   );
