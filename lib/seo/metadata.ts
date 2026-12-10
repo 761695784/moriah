@@ -47,6 +47,7 @@ export function pageMetadata({
     description,
     metadataBase: new URL(site.url),
     applicationName: site.name,
+    appleWebApp: { capable: true, title: site.name, statusBarStyle: "black-translucent" },
     alternates: { canonical: path },
     openGraph: {
       title: fullTitle,
