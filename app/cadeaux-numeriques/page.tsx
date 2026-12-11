@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { Reveal } from "@/components/ui/Reveal";
 import { BrandMotif, BrandWatermark } from "@/components/ui/BrandWatermark";
 import { DigitalHeroStage } from "@/components/digital/DigitalHeroStage";
+import { MariageDabaGate } from "@/components/realisations/MariageDabaGate";
 import { MariageDabaShowcase } from "@/components/realisations/MariageDabaShowcase";
 import { realisationNumerique } from "@/data/realisations";
 import { pageMetadata } from "@/lib/seo/metadata";
@@ -79,19 +80,35 @@ export default function Page() {
         personalize
         aside={<DigitalHeroStage />}
       >
-        <div className="mt-8 flex flex-wrap gap-3">
-          <a
-            href={realisationNumerique.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#f3d9b1] px-6 text-sm font-medium text-[#3b0b13] transition-colors hover:bg-white"
-          >
-            Voir le mariage de Daba &amp; Daniel <span aria-hidden>↗</span>
-          </a>
-          <Link href="/cadeaux-numeriques/demo" className="btn btn-ghost">
-            Essayer la lettre à ouvrir
-          </Link>
-        </div>
+        <MariageDabaGate
+          fallback={
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link
+                href="/cadeaux-numeriques/demo"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#f3d9b1] px-6 text-sm font-medium text-[#3b0b13] transition-colors hover:bg-white"
+              >
+                Essayer la lettre à ouvrir <span aria-hidden>→</span>
+              </Link>
+              <Link href="/creer-mon-cadeau?univers=numerique&occasion=mariage" className="btn btn-ghost">
+                Site d’invitation de mariage
+              </Link>
+            </div>
+          }
+        >
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={realisationNumerique.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#f3d9b1] px-6 text-sm font-medium text-[#3b0b13] transition-colors hover:bg-white"
+            >
+              Voir le mariage de Daba &amp; Daniel <span aria-hidden>↗</span>
+            </a>
+            <Link href="/cadeaux-numeriques/demo" className="btn btn-ghost">
+              Essayer la lettre à ouvrir
+            </Link>
+          </div>
+        </MariageDabaGate>
 
         <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-xs text-[#f3d9b1]/85">
           <li>✦ Compatible iPhone &amp; Android</li>
@@ -100,41 +117,43 @@ export default function Page() {
         </ul>
       </PageHeader>
 
-      {/* Preuve de réalisation réelle : Daba & Daniel × Majeli Connect */}
-      <section id="realisation-mariage-daba" className="bg-blanc py-16 md:py-24">
-        <div className="shell">
-          <Reveal>
-            <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-brun/15 pb-5">
-              <div>
-                <p className="text-[0.72rem] uppercase tracking-[0.18em] text-taupe">
-                  Preuve en direct · Moriah Gift × Majeli Connect
+      {/* Preuve de réalisation réelle : affichée automatiquement le 14 déc. 2026 à 19h Dakar */}
+      <MariageDabaGate>
+        <section id="realisation-mariage-daba" className="bg-blanc pt-16 pb-4 md:pt-24">
+          <div className="shell">
+            <Reveal>
+              <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-brun/15 pb-5">
+                <div>
+                  <p className="text-[0.72rem] uppercase tracking-[0.18em] text-taupe">
+                    Preuve en direct · Moriah Gift × Majeli Connect
+                  </p>
+                  <h2 className="mt-2 font-serif text-[clamp(2rem,3.6vw,3rem)] leading-[1.06] text-bordeaux">
+                    Déjà réalisé pour un mariage à Dakar
+                  </h2>
+                </div>
+                <p className="max-w-[28rem] text-sm text-brun/80">
+                  Un exemple concret de ce que Moriah Gift conçoit avec son partenaire{" "}
+                  <a
+                    href={realisationNumerique.partenaire.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link font-medium"
+                  >
+                    Majeli Connect
+                  </a>{" "}
+                  : un site de mariage complet, vivant et consultable dès maintenant.
                 </p>
-                <h2 className="mt-2 font-serif text-[clamp(2rem,3.6vw,3rem)] leading-[1.06] text-bordeaux">
-                  Déjà réalisé pour un mariage à Dakar
-                </h2>
               </div>
-              <p className="max-w-[28rem] text-sm text-brun/80">
-                Un exemple concret de ce que Moriah Gift conçoit avec son partenaire{" "}
-                <a
-                  href={realisationNumerique.partenaire.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link font-medium"
-                >
-                  Majeli Connect
-                </a>{" "}
-                : un site de mariage complet, vivant et consultable dès maintenant.
-              </p>
-            </div>
-          </Reveal>
+            </Reveal>
 
-          <Reveal delay={0.08}>
-            <MariageDabaShowcase />
-          </Reveal>
-        </div>
-      </section>
+            <Reveal delay={0.08}>
+              <MariageDabaShowcase />
+            </Reveal>
+          </div>
+        </section>
+      </MariageDabaGate>
 
-      <section className="relative overflow-hidden bg-blanc pb-20 pt-4 md:pb-28">
+      <section className="relative overflow-hidden bg-blanc py-20 md:py-28">
         <BrandWatermark tone="light" position="left" className="top-[68%]" />
         <div className="shell relative">
           <Reveal>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { VideoClip } from "@/components/media/VideoClip";
+import { MariageDabaGate } from "@/components/realisations/MariageDabaGate";
 import { MariageDabaShowcase } from "@/components/realisations/MariageDabaShowcase";
 import { realisations, type Clip } from "@/data/realisations";
 
@@ -224,10 +225,12 @@ export function RealisationsShowcase() {
             );
           })}
 
-          {/* Réalisation numérique en ligne — Mariage de Daba & Daniel (co-réalisé avec Majeli Connect) */}
-          <div className="pt-4">
-            <MariageDabaShowcase compact />
-          </div>
+          {/* Réalisation numérique en ligne — Mariage de Daba & Daniel (affichée automatiquement le 14 déc. 2026 à 19h Dakar) */}
+          <MariageDabaGate>
+            <div className="pt-4">
+              <MariageDabaShowcase compact />
+            </div>
+          </MariageDabaGate>
         </div>
       </div>
     </section>
